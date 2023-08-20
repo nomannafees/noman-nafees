@@ -1,0 +1,11 @@
+@media screen and (max-width: 1100px) {
+    .navbar-brand{
+        float: right !important;
+    }
+    .responsive-title{
+        display: block;
+    }
+    .responsive-none-title{
+        display: none;
+    }
+}

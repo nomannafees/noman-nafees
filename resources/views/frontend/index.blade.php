@@ -2,7 +2,6 @@
 <html lang="en">
 @include('frontend.layouts.head')
 <body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
-<a href="components.html" class="btn btn-primary btn-component" data-spy="affix" data-offset-top="600"><i class="ti-shift-left-alt"></i> Components</a>
 <header class="header">
     <div class="container">
         <ul class="social-icons pt-3">
@@ -63,8 +62,12 @@
         <div class="col-lg-4 about-card">
             <h3 class="font-weight-light">Who am I ?</h3>
             <span class="line mb-5"></span>
-            <h5 class="mb-3">A Web Designer / Developer Located In Our Lovely Earth</h5>
-            <p class="mt-20">Lorem ipsum dolor sit amet, consectetur adipisicing elit.sit amet, Qui deserunt consequatur fugit repellendusillo voluptas?</p>
+            <h5 class="mb-3">A Web Developer Located In Our Lovely Earth</h5>
+{{--            @foreach($abouts as $about)--}}
+{{--            <p class="mt-20">--}}
+{{--                {{isset($about->name)?$about->name:'Not Found'}}--}}
+{{--            </p>--}}
+{{--            @endforeach--}}
             <button class="btn btn-outline-danger"><i class="icon-down-circled2 "></i>Download My CV</button>
         </div>
         <div class="col-lg-4 about-card">
@@ -283,7 +286,7 @@
 
 <section class="section" id="service">
     <div class="container">
-        <h2 class="mb-5 pb-4"><span class="text-danger">My</span> Services</h2>
+        <h2 class=" pb-4"><span class="text-danger">My</span> Services</h2>
         <div class="row">
             <div class="col-md-4 col-sm-6">
                 <div class="card mb-5">
@@ -354,89 +357,6 @@
         </div>
     </div>
 </section>
-
-<section class="section bg-custom-gray" id="price">
-    <div class="container">
-        <h1 class="mb-5"><span class="text-danger">Packs</span> Pricing</h1>
-        <div class="row align-items-center">
-            <div class="col-md-6 col-lg-3">
-                <div class="price-card text-center mb-4">
-                    <h3 class="price-card-title">Free</h3>
-                    <div class="price-card-cost">
-                        <sup class="ti-money"></sup>
-                        <span class="num">0</span>
-                        <span class="date">MO</span>
-                    </div>
-                    <ul class="list">
-                        <li class="list-item">5 <span class="text-muted">Project</span></li>
-                        <li class="list-item">1GB <span class="text-muted">Storage</span></li>
-                        <li class="list-item"><span class="text-muted">No Domain</span></li>
-                        <li class="list-item">1 <span class="text-muted">User</span></li>
-                    </ul>
-                    <button class="btn btn-primary btn-rounded w-lg">Subscribe</button>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="price-card text-center mb-4">
-                    <h3 class="price-card-title">Basic</h3>
-                    <div class="price-card-cost">
-                        <sup class="ti-money"></sup>
-                        <span class="num">10</span>
-                        <span class="date">MO</span>
-                    </div>
-                    <ul class="list">
-                        <li class="list-item">50 <span class="text-muted">Project</span></li>
-                        <li class="list-item">10GB <span class="text-muted">Storage</span></li>
-                        <li class="list-item">1<span class="text-muted">Domain</span></li>
-                        <li class="list-item">5 <span class="text-muted">User</span></li>
-                    </ul>
-                    <button class="btn btn-primary btn-rounded w-lg">Subscribe</button>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="price-card text-center price-card-requried mb-4">
-                    <h3 class="price-card-title">Exclusive</h3>
-                    <div class="price-card-cost">
-                        <sup class="ti-money"></sup>
-                        <span class="num">25</span>
-                        <span class="date">MO</span>
-                    </div>
-                    <ul class="list">
-                        <li class="list-item">150 <span class="text-muted">Project</span></li>
-                        <li class="list-item">15GB <span class="text-muted">Storage</span></li>
-                        <li class="list-item">5<span class="text-muted"> Domain</span></li>
-                        <li class="list-item">15<span class="text-muted">User</span></li>
-                    </ul>
-                    <button class="btn btn-primary btn-rounded w-lg">Subscribe</button>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="price-card text-center mb-4">
-                    <h3 class="price-card-title">Pro</h3>
-                    <div class="price-card-cost">
-                        <sup class="ti-money"></sup>
-                        <span class="num">99</span>
-                        <span class="date">MO</span>
-                    </div>
-                    <ul class="list">
-                        <li class="list-item">500 <span class="text-muted">Project</span></li>
-                        <li class="list-item">1000GB <span class="text-muted">Storage</span></li>
-                        <li class="list-item">10<span class="text-muted"> Domain</span></li>
-                        <li class="list-item">Unlimite<span class="text-muted">User</span></li>
-                    </ul>
-                    <button class="btn btn-primary btn-rounded w-lg">Subscribe</button>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="section bg-dark py-5">
-    <div class="container text-center">
-        <h2 class="text-light mb-5 font-weight-normal">I Am Available For FreeLance</h2>
-        <button class="btn bg-primary w-lg" >Hire me</button>
-    </div>
-</section>
-
 <!-- Portfolio Section -->
 <section class="section bg-custom-gray" id="portfolio">
     <div class="container">

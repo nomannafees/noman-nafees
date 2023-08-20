@@ -1,0 +1,93 @@
+.card-dark .card-body{
+    padding: 15px 10px 0px;
+}
+
+.preloader {
+    width: 100%;
+    height: 100%;
+    top: 0px;
+    position: fixed;
+    z-index: 99999;
+    background: #fff;
+    opacity: 0.5;
+}
+.preloader-speeding-wheel {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: calc(50% - 3.5px);
+    left: calc(50% - 3.5px);
+    margin: 0 auto;
+    border: 3px solid rgb(29, 114, 255);
+    border-radius: 50%;
+    border-left-color: transparent;
+    border-right-color: transparent;
+    animation: cssload-spin 575ms infinite linear;
+    -o-animation: cssload-spin 575ms infinite linear;
+    -ms-animation: cssload-spin 575ms infinite linear;
+    -webkit-animation: cssload-spin 575ms infinite linear;
+    -moz-animation: cssload-spin 575ms infinite linear;
+}
+@keyframes cssload-spin {
+    100% {
+        transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+@-o-keyframes cssload-spin {
+    100% {
+        -o-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+@-ms-keyframes cssload-spin {
+    100% {
+        -ms-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+@-webkit-keyframes cssload-spin {
+    100% {
+        -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+@-moz-keyframes cssload-spin {
+    100% {
+        -moz-transform: rotate(360deg);
+        transform: rotate(360deg);
+    }
+}
+
+.profileImage {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #512DA8;
+    font-size: 20px;
+    color: #fff;
+    text-align: center;
+    line-height: 47px;
+    font-family: monospace;
+}
+.profile-user-img {
+    border: 3px solid #dee2e6;
+    margin: 0px auto;
+    padding: 3px;
+    width: 100% !important;
+    height: 175px;
+    box-shadow: 2px 3px 4px #ccc;
+    border-radius: 0% !important;
+}
+
+ .image-preview img{
+     height: 200px;
+     width: 100%;
+     object-fit: cover;
+ }
+.profile_image img{
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+}
+
