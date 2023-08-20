@@ -20,4 +20,6 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/', [App\Http\Controllers\FrontendController::class, 'index']);
 Route::resource('/about', App\Http\Controllers\AboutController::class);
+Route::resource('/info', App\Http\Controllers\InfoController::class);

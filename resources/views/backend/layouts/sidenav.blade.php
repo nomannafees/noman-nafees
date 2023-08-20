@@ -44,6 +44,14 @@
                         </p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{route('info.index')}}" class="nav-link">
+                        <i class="nav-icon fas fa-th"></i>
+                        <p>
+                            Personal Info
+                        </p>
+                    </a>
+                </li>
 
             </ul>
         </nav>

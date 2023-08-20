@@ -15,6 +15,12 @@ class CreateInfosTable extends Migration
     {
         Schema::create('infos', function (Blueprint $table) {
             $table->id();
+            $table->string('birthday')->nullable();
+            $table->string('email')->nullable();
+            $table->string('phone')->nullable();
+            $table->string('address')->nullable();
+            $table->string('skype')->nullable();
+            $table->string('linked_in')->nullable();
             $table->timestamps();
         });
     }

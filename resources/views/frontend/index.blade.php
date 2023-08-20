@@ -63,11 +63,11 @@
             <h3 class="font-weight-light">Who am I ?</h3>
             <span class="line mb-5"></span>
             <h5 class="mb-3">A Web Developer Located In Our Lovely Earth</h5>
-{{--            @foreach($abouts as $about)--}}
-{{--            <p class="mt-20">--}}
-{{--                {{isset($about->name)?$about->name:'Not Found'}}--}}
-{{--            </p>--}}
-{{--            @endforeach--}}
+            @foreach($abouts as $about)
+            <p class="mt-20">
+                {{isset($about->name)?$about->name:'Not Found'}}
+            </p>
+            @endforeach
             <button class="btn btn-outline-danger"><i class="icon-down-circled2 "></i>Download My CV</button>
         </div>
         <div class="col-lg-4 about-card">
