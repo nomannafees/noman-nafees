@@ -15,7 +15,7 @@
          <div class="form-group col-md-6">
              <label>Email</label>
              <input class="form-control email" name="email" id="email-input" placeholder="Email" type="email"
-                    @isset($edit_data) value="{{ $edit_data->birthday }}" @endisset required="">
+                    @isset($edit_data) value="{{ $edit_data->email }}" @endisset required="">
          </div>
          <div class="form-group col-md-6">
              <label>Phone</label>

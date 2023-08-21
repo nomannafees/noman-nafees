@@ -17,8 +17,8 @@
                     </div>
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
-                            <li class="breadcrumb-about"><a href="{{route('home')}}">Home</a></li>
-                            <li class="breadcrumb-about active"><a href="{{route('about.index')}}">Personal Info</a></li>
+                            <li class="breadcrumb-about"><a href="{{route('home')}}">Home</a></li>/
+                            <li class="breadcrumb-about active"><a href="{{route('info.index')}}">Personal Info</a></li>
                         </ol>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                                                         <div style="padding-top: 3px !important;" class="col-md-3 form-group">
                                                             <button class="btn btn-primary btn-sm">Search</button>
                                                             @if($_GET)
-                                                                <a href="{{route('about.index')}}"
+                                                                <a href="{{route('info.index')}}"
                                                                    class="btn btn-danger btn-sm">Clear</a>
                                                             @endif
                                                         </div>
@@ -114,13 +114,13 @@
                                                 <td>
                                                     <a href="javascript:;" data-toggle="modal"
                                                        data-target="#edit-modal"
-                                                       data-action="{{ route('about.edit',$data->id) }}"
+                                                       data-action="{{ route('info.edit',$data->id) }}"
                                                        title="Edit Personal Info" onclick="show_edit_modal(this)"><i
                                                             class="fas fa-edit"></i> </a>|
                                                     <a onclick="show_delete_modal(this)" href="javascript:;"
                                                        data-toggle="modal" data-target="#deleteModal"
                                                        data-text="Are You Sure To Delete This Personal Info?"
-                                                       data-action="{{route('about.destroy',$data->id) }}"><i
+                                                       data-action="{{route('info.destroy',$data->id) }}"><i
                                                             class="fa fa-trash text-danger"></i> </a>
                                                 </td>
                                             </tr>

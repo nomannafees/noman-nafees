@@ -37,6 +37,14 @@
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="{{url('/')}}" class="nav-link">
+                        <i class="nav-icon fas fa-th"></i>
+                        <p>
+                            Frontend
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="{{route('about.index')}}" class="nav-link">
                         <i class="nav-icon fas fa-th"></i>
                         <p>
@@ -49,6 +57,30 @@
                         <i class="nav-icon fas fa-th"></i>
                         <p>
                             Personal Info
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('expertise.index')}}" class="nav-link">
+                        <i class="nav-icon fas fa-th"></i>
+                        <p>
+                            Expertise
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('education.index')}}" class="nav-link">
+                        <i class="nav-icon fas fa-th"></i>
+                        <p>
+                            Education
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('skill.index')}}" class="nav-link">
+                        <i class="nav-icon fas fa-th"></i>
+                        <p>
+                            Skills
                         </p>
                     </a>
                 </li>

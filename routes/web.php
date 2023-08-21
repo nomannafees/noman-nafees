@@ -23,3 +23,6 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get('/', [App\Http\Controllers\FrontendController::class, 'index']);
 Route::resource('/about', App\Http\Controllers\AboutController::class);
 Route::resource('/info', App\Http\Controllers\InfoController::class);
+Route::resource('/expertise', App\Http\Controllers\ExpertiesController::class);
+Route::resource('/education', App\Http\Controllers\EducationController::class);
+Route::resource('/skill', App\Http\Controllers\SkillController::class);
