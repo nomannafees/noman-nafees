@@ -20,7 +20,8 @@ Route::get('/clear-cache', function () {
     $exitCode = Artisan::call('view:clear');
     $exitCode = Artisan::call('cache:clear');
     $exitCode = Artisan::call('config:cache');
-    $exitCode = Artisan::call('migrate:fresh');
+    $exitCode = Artisan::call('migrate');
+    $exitCode = Artisan::call('db:seed');
     return "ok fine";
 });
 Auth::routes();
