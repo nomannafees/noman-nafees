@@ -23,7 +23,9 @@ Route::get('/clear-cache', function () {
     return "ok fine";
 });
 Auth::routes();
-
+Route::get('/register', function () {
+    return redirect(\route('login'));
+});
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/', [App\Http\Controllers\FrontendController::class, 'index']);
 Route::resource('/about', App\Http\Controllers\AboutController::class);
