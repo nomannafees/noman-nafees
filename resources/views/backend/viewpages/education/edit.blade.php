@@ -13,14 +13,19 @@
                     @isset($edit_data) value="{{ $edit_data->institute }}" @endisset required="">
          </div>
          <div class="form-group col-md-6">
+             <label>Year</label>
+             <input class="form-control year " name="year" id="year-input" placeholder="Year"
+                    @isset($edit_data) value="{{ $edit_data->year }}" @endisset required="">
+         </div>
+         <div class="form-group col-md-12">
              <label>Degree</label>
              <input class="form-control degree" name="degree" id="degree-input" placeholder="Degree"
                     @isset($edit_data) value="{{ $edit_data->degree }}" @endisset required="">
          </div>
          <div class="form-group col-md-12">
-             <label>Year</label>
-             <input class="form-control year " name="year" id="year-input" placeholder="Year"
-                    @isset($edit_data) value="{{ $edit_data->year }}" @endisset required="">
+             <label>Description</label>
+             <input class="form-control description " name="description" id="year-input" placeholder="Description"
+                    @isset($edit_data) value="{{ $edit_data->description }}" @endisset required="">
          </div>
      </div>
     </div>

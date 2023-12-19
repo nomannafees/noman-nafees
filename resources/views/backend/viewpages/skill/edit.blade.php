@@ -14,8 +14,8 @@
             </div>
             <div class="form-group col-md-6">
                 <label>Order</label>
-                <input class="form-control order" name="order" id="order-input" placeholder="Order"
-                       @isset($edit_data) value="{{ $edit_data->order }}" @endisset required="">
+                <input class="form-control percent" name="percent" id="percent-input" placeholder="Order"
+                       @isset($edit_data) value="{{ $edit_data->percent }}" @endisset required="">
             </div>
         </div>
     </div>

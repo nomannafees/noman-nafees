@@ -44,6 +44,8 @@ class EducationController extends Controller
             'year' => 'required',
             'institute' => 'required',
             'degree' => 'required',
+            'description' => 'required',
+
         ]);
 //        try {
         $create = Education::create($request->all());
@@ -94,6 +96,7 @@ class EducationController extends Controller
             'year' => 'required',
             'institute' => 'required',
             'degree' => 'required',
+            'description' => 'required',
         ]);
         $res = Education::find($id);
 

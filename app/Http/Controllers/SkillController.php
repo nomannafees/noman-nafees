@@ -42,7 +42,7 @@ class SkillController extends Controller
     {
         $request->validate([
             'name' => 'required',
-            'order' => 'required',
+            'percent' => 'required',
         ]);
 //        try {
         $create = Skill::create($request->all());
@@ -91,6 +91,7 @@ class SkillController extends Controller
     {
         $request->validate([
             'name' => 'required',
+            'percent' => 'required',
         ]);
         $res = Skill::find($id);
 

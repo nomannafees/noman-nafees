@@ -15,7 +15,7 @@ class CreateEducationTable extends Migration
     {
         Schema::create('education', function (Blueprint $table) {
             $table->id();
-            $table->string('name')->nullable();
+            $table->longText('description')->nullable();
             $table->string('institute')->nullable();
             $table->string('degree')->nullable();
             $table->string('year')->nullable();

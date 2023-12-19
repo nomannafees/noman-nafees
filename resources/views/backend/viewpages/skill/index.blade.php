@@ -18,7 +18,7 @@
                     <div class="col-sm-6">
                         <ol class="breadcrumb float-sm-right">
                             <li class="breadcrumb-about"><a href="{{route('home')}}">Home</a></li>
-                            <li class="breadcrumb-about active"><a href="{{route('skill.index')}}">Skill</a></li>
+                            <li class="breadcrumb-about active"><a href="{{route('skill.index')}}">Design Skill</a></li>
                         </ol>
                     </div>
                 </div>
@@ -92,7 +92,7 @@
                                         <tr class="text-nowrap">
                                             <th style="width: 10px">#</th>
                                             <th>Name</th>
-                                            <th>Order</th>
+                                            <th>Description</th>
                                             <th>Action</th>
                                         </tr>
                                         </thead>
@@ -102,7 +102,7 @@
                                                 <td style="width: 10px">{{ ($datas->perPage() * ($datas->currentPage() - 1)) + ($key + 1) }}</td>
 
                                                 <td>{{isset($data->name)?$data->name:''}}</td>
-                                                <td>{{isset($data->order)?$data->order:''}}</td>
+                                                <td>{{isset($data->percent)?$data->percent:''}}</td>
                                                 <td>
                                                     <a href="javascript:;" data-toggle="modal"
                                                        data-target="#edit-modal"

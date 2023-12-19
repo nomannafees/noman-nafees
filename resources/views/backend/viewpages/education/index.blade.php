@@ -94,6 +94,7 @@
                                             <th>Year</th>
                                             <th>Institute</th>
                                             <th>Degree</th>
+                                            <th>Description</th>
                                             <th>Action</th>
                                         </tr>
                                         </thead>
@@ -105,6 +106,7 @@
                                                 <td>{{isset($data->year)?$data->year:''}}</td>
                                                 <td>{{isset($data->institute)?$data->institute:''}}</td>
                                                 <td>{{isset($data->degree)?$data->degree:''}}</td>
+                                                <td>{{isset($data->description)?$data->description:''}}</td>
                                                 <td>
                                                     <a href="javascript:;" data-toggle="modal"
                                                        data-target="#edit-modal"

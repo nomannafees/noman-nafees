@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\About;
 use App\Models\Info;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class InfoController extends Controller
 {
@@ -15,13 +16,14 @@ class InfoController extends Controller
      */
     public function index(Request $request)
     {
-        $about = Info::where('id', '!=', null);
-        if($request->get('name')){
-            $about->where('name','LIKE',"%".$request->name."%");
+        $edit_data = Info::where('id', '!=', null)->first();
+        if ($edit_data) {
+            return view('backend.viewpages.info.edit_view', compact('edit_data'));
+        } else {
+            return view('backend.viewpages.info.edit_view');
         }
-        $datas = $about->orderBy('id','desc')->paginate(20);
-        return view('backend.viewpages.info.index', compact('datas'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -42,23 +44,25 @@ class InfoController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'birthday' => 'required',
             'email' => 'required',
+            'name' => 'required',
+            'description' => 'required',
             'phone' => 'required',
-            'linked_in' => 'required',
-            'skype' => 'required',
             'address' => 'required',
+            'skype' => 'required',
+            'linked_in' => 'required',
+            'facebook' => 'required',
+            'github' => 'required',
+            'status' => 'required',
         ]);
 //        try {
         $create = Info::create($request->all());
-
         if ($create) {
-            $response['status'] = true;
-            $response['data'] = '<div class="alert alert-success"><i class="fa fa-check"></i> Data added successfully!</div>';
-//            Session::flash('alert-success', 'Record added successfully!');
-            return response()->json($response, 200);
+            Session::flash('alert-success', 'Record Added successfully!');
+            return redirect( route('info.index'));
         }
     }
+
 
     /**
      * Display the specified resource.
@@ -95,26 +99,25 @@ class InfoController extends Controller
     public function update(Request $request, $id)
     {
         $request->validate([
-            'birthday' => 'required',
             'email' => 'required',
+            'name' => 'required',
+            'description' => 'required',
             'phone' => 'required',
-            'linked_in' => 'required',
-            'skype' => 'required',
             'address' => 'required',
+            'skype' => 'required',
+            'linked_in' => 'required',
+            'facebook' => 'required',
+            'github' => 'required',
+            'status' => 'required',
         ]);
         $res = Info::find($id);
 
         if ($res) {
-            $res->update($request->all());
-//            Session::flash('alert-success', 'Record updated successfully!');
-            $response['status'] = true;
-            $response['data'] = '<div class="alert alert-success"><i class="fa fa-refresh"></i> Record updated successfully!</div>';
-            return response()->json($response, 200);
+            Session::flash('alert-success', 'Record updated successfully!');
+            return redirect( route('info.index'));
         } else {
-//            Session::flash('alert-warning', 'Something went wrong, please try again!');
-            $response['status'] = false;
-            $response['data'] = '<div class="alert alert-success">Something went wrong, please try again!</div>';
-            return response()->json($response, 200);
+            Session::flash('alert-warning', 'Something went wrong, please try again!');
+            return redirect( route('info.index'));
 
         }
     }
