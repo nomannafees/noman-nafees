@@ -19,7 +19,6 @@
 body{
   background-color: var(--dark); color: var(--light) ;
   font-family: system-ui !important;
-  box-sizing: border-box;
 }
 .navbar a {
   color: var(--text);

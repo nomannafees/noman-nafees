@@ -1,23 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Noman Nafees</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
-          integrity="sha384-4LISF5TTJX/fLmGSxO53rV4miRxdg84mZsxmO8Rx5jGtp/LbrixFETvWa5a6sESd" crossorigin="anonymous" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.0/css/all.min.css" />
-    <link rel="stylesheet" href="https://unpkg.com/flickity@2/dist/flickity.min.css">
-    <link rel="stylesheet" href="{{asset('frontend/assets/css/style.css')}}" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-</head>
-
+@include('frontend.layouts.head')
 <body>
-<!-- ------------header-- start-------- -->
 <header>
     <nav class="navbar navbar-expand-lg pt-2">
         <div class="container-fluid px-4">
@@ -63,7 +47,7 @@
          style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="row mt-4">
-            <div class="col-7">
+            <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12 order-2 order-lg-1">
                 <div class="hero-Cv">
                     <p class="text-uppercase">{{isset($hero->hi) ? $hero->hi:"something wrong"}}</p>
                     <h1>
@@ -74,7 +58,6 @@
                         {{isset($hero->sub_title) ? $hero->sub_title:'WE BUILD THINGS FOR THE WEB.'}}
                     </p>
                 </div>
-
 
                 <div class="row" style="margin-top: 100px">
                     <div class="col-6">
@@ -97,13 +80,13 @@
                     </div>
                 </div>
             </div>
-            <div class="col-5">
+            <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 order-1 order-lg-2">
                 <div class="hero-img-main d-flex justify-content-center">
                     @if(isset($hero->image)?$hero->image:false)
                         <img
                             src="{{asset('upload/hero/'.$hero->image)}}"
                             alt=""
-                            class="hero-img"
+                            class="hero-img img-fluid"
                         />
                     @else
                         <img class="hero-img" src="{{asset('frontend/assets/img/banner-01.png')}}" alt="" />
@@ -114,18 +97,16 @@
         </div>
     </div>
 </section>
-<!-- ------------header---end-------- -->
-<!-- <------------------features- -start------------ -->
 <section class="features pt-5 border-bottom pb-5" style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="heading-features">
             <p class="font-size-1">FEATURES</p>
             <h1>What I Do</h1>
         </div>
-        <div class="row pt-4">
+        <div class="row">
             @foreach($features as $key => $feature)
-            <div class="col-4">
-                <div class="features-card rounded">
+            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
+                <div class="features-card rounded  h-100">
                     <div class="features-card-content">
                         <div class="logo-features-card">
                             <i style="font-size:36px">
@@ -154,9 +135,6 @@
         </div>
     </div>
 </section>
-<!-- <------------------features- -end------------ -->
-
-<!-- --------------Portfolio----Start-------------- -->
 <section class="portfolio pt-5 border-bottom pb-5" style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="portfolio-heading text-center">
@@ -165,8 +143,8 @@
         </div>
 
         <div class="portfolio-gallery">
-            <div class="row pt-4">
-                <div class="col-4">
+            <div class="row">
+                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
                     <a class="inner-main" href="">
                         <div class="portfolio-inner">
                             <div class="portfolio-img d-flex justify-content-center">
@@ -195,7 +173,7 @@
                         </div>
                     </a>
                 </div>
-                <div class="col-4">
+                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
                     <a class="inner-main" href="">
                         <div class="portfolio-inner">
                             <div class="portfolio-img d-flex justify-content-center">
@@ -223,7 +201,7 @@
                         </div>
                     </a>
                 </div>
-                <div class="col-4">
+                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
                     <a class="inner-main" href="">
                         <div class="portfolio-inner">
                             <div class="portfolio-img d-flex justify-content-center">
@@ -252,98 +230,9 @@
                     </a>
                 </div>
             </div>
-            <div class="row mt-4">
-                <div class="col-4">
-                    <a class="inner-main" href="">
-                        <div class="portfolio-inner">
-                            <div class="portfolio-img d-flex justify-content-center">
-                                <img src="{{asset('frontend/assets/img/portfolio-04.jpg')}}" alt="" />
-                            </div>
-                            <div class="portfolio-decripition">
-                                <div class="row pt-3 px-1">
-                                    <div class="col-6">
-                                        <p class="font-size-2">FIGMA</p>
-                                    </div>
-                                    <div class="col-6 d-flex justify-content-end">
-                                        <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 600
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="decripition">
-                                    <h4 style="color: var(--red)">
-                                        The services provide for design
-                                        <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-4">
-                    <a class="inner-main" href="">
-                        <div class="portfolio-inner">
-                            <div class="portfolio-img d-flex justify-content-center">
-                                <img src="{{asset('frontend/assets/img/portfolio-05.jpg')}}" alt="" />
-                            </div>
-                            <div class="portfolio-decripition">
-                                <div class="row pt-3 px-1">
-                                    <div class="col-6">
-                                        <p class="font-size-2">WEB DESIGN</p>
-                                    </div>
-                                    <div class="col-6 d-flex justify-content-end">
-                                        <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 600
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="decripition">
-                                    <h4 style="color: var(--red)">
-                                        The services provide for design
-                                        <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-4">
-                    <a class="inner-main" href="">
-                        <div class="portfolio-inner">
-                            <div class="portfolio-img d-flex justify-content-center">
-                                <img src="{{asset('frontend/assets/img/portfolio-06.jpg')}}" alt="" />
-                            </div>
-                            <div class="portfolio-decripition">
-                                <div class="row pt-3 px-1">
-                                    <div class="col-6">
-                                        <p class="font-size-2">WEB DESIGN</p>
-                                    </div>
-                                    <div class="col-6 d-flex justify-content-end">
-                                        <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 600
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="decripition">
-                                    <h4 style="color: var(--red)">
-                                        The services provide for design
-                                        <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
         </div>
     </div>
 </section>
-<!-- --------------Portfolio----End-------------- -->
-
-<!-- --------------resume---start-------------- -->
 <section class="resume pt-5 pb-5">
     <div class="container">
         <div class="resume-heading text-center pt-4" style="color: var(--red)">
@@ -791,14 +680,7 @@
         </div>
     </div>
 </section>
-
-<!-- --------------resume---End------------- -->
-
-<!-- ------------hero-- end-------- -->
-
-
-<!--  &#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;testimonial-&#45;&#45;start&#45;&#45;&#45;&#45;&#45;&#45;-->
-<section class="testimonial pb-5    ">
+<section class="testimonial pb-5">
     <div class="container">
         <div class="testmonial-heading test-center pt-5 text-center">
             <p class="mb-0 font-size-1" style="color: var(--highlight)">
@@ -814,7 +696,7 @@
                     @foreach($testimonial as $key => $test)
                     <div class="carousel-cell">
                         <div class="row">
-                            <div class="col-5">
+                            <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12">
                                 <div class="image-section ">
                                     <div class="carsoul-image ">
                                         <div class="image text-center">
@@ -837,7 +719,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-7">
+                            <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12">
                                 <div class="main-testimonial">
                                     <div class="testimonial-text-content">
                                         <div class="heading-testimonial-text-content">
@@ -877,12 +759,7 @@
             </div>
         </div>
     </div>
-
-
 </section>
-
-
-<!--&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;client-start&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;&#45;-->
 <section class="client pt-4" id="client">
     <div class="container">
         <div class="client-heading">
@@ -890,7 +767,7 @@
             <h1>Awesome Clients</h1>
         </div>
         <div class="row">
-            <div class="col-4">
+            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                 <div class="nav flex-column nav-pills me-3 sticky-top" id="v-pills-tab" role="tablist"
                      aria-orientation="vertical">
                     <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill"
@@ -913,13 +790,13 @@
                             aria-selected="false">Python</button>
                 </div>
             </div>
-            <div class="col-8">
+            <div class="col-12 col-md-8 col-lg-8 col-xxl-8 col-sm-12">
 
                 <div class="tab-content" id="v-pills-tabContent ">
                     <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel"
                          aria-labelledby="v-pills-home-tab" tabindex="0">
                         <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                            <div class="col-4 col-md-4 col-lg-4 col-xxl-4 col-sm-4 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -932,7 +809,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-4 col-md-4 col-lg-4 col-xxl-4 col-sm-4  d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1923,13 +1800,13 @@
 <section class="client pt-4 pb-5" id="" >
     <div class="container">
         <div class="row pt-4">
-            <div class="col-5 text-center">
+            <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 text-center">
                 <div class="client-heading sticky-top" style="top: 10px !important;">
                     <p class="font-size-1 ">PRICING</p>
                     <h1>My Pricing</h1>
                 </div>
             </div>
-            <div class="col-7">
+            <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12">
                 <ul class="nav nav-pills  d-flex justify-content-between" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Static</button>
@@ -2100,7 +1977,7 @@
             <h1 style="font-size: 65px">My Blog</h1>
         </div>
         <div class="row pt-5">
-            <div class="col-4">
+            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                 <a class="inner-main" href="">
                     <div class="portfolio-inner">
                         <div class="portfolio-img d-flex justify-content-center">
@@ -2129,7 +2006,7 @@
                     </div>
                 </a>
             </div>
-            <div class="col-4">
+            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                 <a class="inner-main" href="">
                     <div class="portfolio-inner">
                         <div class="portfolio-img d-flex justify-content-center">
@@ -2157,7 +2034,7 @@
                     </div>
                 </a>
             </div>
-            <div class="col-4">
+            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                 <a class="inner-main" href="">
                     <div class="portfolio-inner">
                         <div class="portfolio-img d-flex justify-content-center">
@@ -2197,7 +2074,7 @@
             <h1 style="font-size: 65px">Contact With Me</h1>
         </div>
         <div class="row p-3">
-            <div class="col-5 contact-main">
+            <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 contact-main">
                 <div class="main-contact ">
                     <div class="contact-hand-img">
                         <img src="{{asset('frontend/assets/img/contact1.png')}}" alt="">
@@ -2226,7 +2103,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-7">
+            <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12">
                 <div class="form-main contact-main">
                     <div class="form main-contact  pb-2">
                         <form action="{{url('contact')}}" method="post">
@@ -2275,19 +2152,6 @@
         </div>
     </div>
 </section>
-
-
-
-
-
-
-
-<script src="{{('frontend/{{assets/javascript/script.js')}}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
-<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-<script src="https://unpkg.com/flickity@2/dist/flickity.pkgd.min.js"></script>
+@include('frontend.layouts.head')
 </body>
-
 </html>

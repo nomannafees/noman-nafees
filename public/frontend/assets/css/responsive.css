@@ -1,0 +1,13 @@
+@media screen and (max-width: 900px) {
+    .hero-img{
+        width:100% !important;
+    }
+    .hero-Cv h1 {
+        font-size: 30px!important;
+    }
+    .social-links {
+        padding: 8px 3px;
+        margin: 0 8px;
+
+    }
+}
