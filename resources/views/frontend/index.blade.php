@@ -4,7 +4,7 @@
 <body>
 <header>
     <nav class="navbar navbar-expand-lg pt-2 fixed-top navbar-dark bg-dark">
-        <div class="container-fluid px-4">
+        <div class="container">
             <a class="navbar-brand" href="#"><img src="{{asset('frontend/assets/img/logo.png')}}" alt="" /></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -33,7 +33,7 @@
                         <a class="nav-link" href="#pricing">PRICING</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#testimonial">Testimonial</a>
+                        <a class="nav-link" href="#testimonial">TESTIMONIAL</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#contact">CONTACT</a>
