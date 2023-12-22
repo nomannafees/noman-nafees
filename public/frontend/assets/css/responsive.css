@@ -2,6 +2,9 @@
     .hero-img{
         width:100% !important;
     }
+    h1{
+        font-size:40px!important;
+    }
     .hero-Cv h1 {
         font-size: 30px!important;
     }
@@ -9,5 +12,24 @@
         padding: 8px 3px;
         margin: 0 8px;
 
+    }
+    .pricing-heading h1{
+        font-size:30px!important;
+    }
+    .hero_icons, .hero-Cv{
+        margin-top:10px;
+    }
+    .main-testimonial {
+ margin-top: 0px!important;
+padding: 82px 10px 30px 0px;
+}
+    .btn-pricing {
+        font-size: 15px!important;
+    }
+    .main-contact {
+         padding: 10px 10px!important;
+    }
+    .contact-main {
+        padding: 22px 0px!important;
     }
 }

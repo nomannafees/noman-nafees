@@ -3,7 +3,7 @@
 @include('frontend.layouts.head')
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg pt-2">
+    <nav class="navbar navbar-expand-lg pt-2 fixed-top navbar-dark bg-dark">
         <div class="container-fluid px-4">
             <a class="navbar-brand" href="#"><img src="{{asset('frontend/assets/img/logo.png')}}" alt="" /></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -14,36 +14,36 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">HOME</a>
+                        <a class="nav-link active" aria-current="page" href="#home">HOME</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">FEATURES</a>
+                        <a class="nav-link" href="#features">FEATURES</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">PORTFOLIO</a>
+                        <a class="nav-link" href="#portfolio">PORTFOLIO</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#"> RESUME</a>
+                        <a class="nav-link" href="#resume"> RESUME</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">CLIENTS</a>
+                        <a class="nav-link" href="#client">CLIENTS</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">PRICING</a>
+                        <a class="nav-link" href="#pricing">PRICING</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">BLOG</a>
+                        <a class="nav-link" href="#testimonial">Testimonial</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">CONTACT</a>
+                        <a class="nav-link" href="#contact">CONTACT</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 </header>
-<section class="hero w-100 d-flex justify-content-center align-items-center border-bottom"
+<section class="hero w-100 d-flex justify-content-center align-items-center border-bottom" id="home"
          style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="row mt-4">
@@ -59,8 +59,8 @@
                     </p>
                 </div>
 
-                <div class="row" style="margin-top: 100px">
-                    <div class="col-6">
+                <div class="row hero_icons">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 ">
                         <h6 class="mb-4 ms-1" style="color: var(--text)">
                             FIND WITH ME
                         </h6>
@@ -69,7 +69,7 @@
                         <a class="btn social-links" href=""><i class="bi bi-instagram"></i></a>
                         <a class="btn social-links" href=""><i class="bi bi-linkedin"></i></a>
                     </div>
-                    <div class="col-6">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 ">
                         <h6 class="mb-4 ms-1" style="color: var(--text)">
                             BEST SKILL ON
                         </h6>
@@ -97,7 +97,7 @@
         </div>
     </div>
 </section>
-<section class="features pt-5 border-bottom pb-5" style="border-color: var(--border-bottom) !important">
+<section class="features pt-5 border-bottom pb-5" id="features" style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="heading-features">
             <p class="font-size-1">FEATURES</p>
@@ -135,7 +135,7 @@
         </div>
     </div>
 </section>
-<section class="portfolio pt-5 border-bottom pb-5" style="border-color: var(--border-bottom) !important">
+<section class="portfolio pt-5 border-bottom pb-5" id="portfolio" style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="portfolio-heading text-center">
             <p class="pb-0 mb-0 font-size-1">VISIT MY PORTFOLIO AND KEEP YOUR FEEDBACK</p>
@@ -233,7 +233,7 @@
         </div>
     </div>
 </section>
-<section class="resume pt-5 pb-5">
+<section id="resume"  class="resume pt-5 pb-5">
     <div class="container">
         <div class="resume-heading text-center pt-4" style="color: var(--red)">
             <p class="mb-0 font-size-1">7+ YEARS OF EXPERIENCE</p>
@@ -243,14 +243,14 @@
             <div class="nav nav-tabs d-block p-0  border-none" id="nav-tab" role="tablist"
                  style="border: none !important ">
                 <div class="row ">
-                    <div class="col-4 p-0 d-flex justify-content-center ">
+                    <div class="col-12 col-md-4 col-lg-4 col-sm-12 p-sm-4 d-flex justify-content-center ">
                         <button class="nav-link text-uppercase button-1 active" id="nav-home-tab"
                                 data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab"
                                 aria-controls="nav-home" aria-selected="true">
                             education
                         </button>
                     </div>
-                    <div class="col-4 p-0 d-flex justify-content-center ">
+                    <div class="col-12 col-md-4 col-lg-4 col-sm-12  p-sm-4  d-flex justify-content-center ">
 
                         <button class="nav-link text-uppercase button-2" id="nav-profile-tab" data-bs-toggle="tab"
                                 data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile"
@@ -258,7 +258,7 @@
                             professional Skills
                         </button>
                     </div>
-                    <div class="col-4 p-0 d-flex justify-content-center ">
+                    <div class="col-12 col-md-4 col-lg-4 col-sm-12  p-sm-4  d-flex justify-content-center ">
                         <button class="nav-link text-uppercase button-1" id="nav-contact-tab" data-bs-toggle="tab"
                                 data-bs-target="#nav-contact" type="button" role="tab" aria-controls="nav-contact"
                                 aria-selected="false">
@@ -281,7 +281,7 @@
             <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab"
                  tabindex="0">
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
                         <div class="tab-content-heading pt-5">
                             <p>2007 - 2010</p>
                             <h1>Education Quality</h1>
@@ -317,7 +317,7 @@
 @endforeach
                         </div>
                     </div>
-                    <div class="col-6 pt-5">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 pt-5">
                         <div class="tab-content-heading">
                             <p>2007 - 2010</p>
                             <h1>Job Experience</h1>
@@ -359,7 +359,7 @@
             <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"
                  tabindex="0">
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
                         <div class="tab-content-heading pt-5">
                             <p>Features</p>
                             <h1>Design Skill</h1>
@@ -378,7 +378,7 @@
                         </div>
                             @endforeach
                     </div>
-                    <div class="col-6">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
 
                         <div class="tab-content-heading pt-5">
                             <p class="mb-0">Features</p>
@@ -407,7 +407,7 @@
             <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
                  tabindex="0">
                 <div class="row">
-                    <div class="col-6">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
                         <div class="tab-content-heading pt-5">
                             <p>2007 - 2010</p>
                             <h1>Education Quality</h1>
@@ -443,7 +443,7 @@
                             @endforeach
                         </div>
                     </div>
-                    <div class="col-6 pt-5">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 pt-5">
                         <div class="tab-content-heading">
                             <p>2007 - 2010</p>
                             <h1>Job Experience</h1>
@@ -680,7 +680,7 @@
         </div>
     </div>
 </section>
-<section class="testimonial pb-5">
+<section class="testimonial pb-5" id="testimonial">
     <div class="container">
         <div class="testmonial-heading test-center pt-5 text-center">
             <p class="mb-0 font-size-1" style="color: var(--highlight)">
@@ -795,8 +795,8 @@
                 <div class="tab-content" id="v-pills-tabContent ">
                     <div class="tab-pane fade show active" id="v-pills-home" role="tabpanel"
                          aria-labelledby="v-pills-home-tab" tabindex="0">
-                        <div class="row mt-3">
-                            <div class="col-4 col-md-4 col-lg-4 col-xxl-4 col-sm-4 d-flex justify-content-center ">
+                        <div class="row">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -809,7 +809,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4 col-md-4 col-lg-4 col-xxl-4 col-sm-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -822,7 +822,165 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -836,175 +994,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
 
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                     <div class="tab-pane fade" id="v-pills-profile" role="tabpanel"
                          aria-labelledby="v-pills-profile-tab" tabindex="0">
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image ">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name  text-center ">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                        <div class="row">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1017,7 +1012,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1030,7 +1025,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1043,9 +1038,7 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1058,7 +1051,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1071,7 +1064,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1084,9 +1077,8 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1099,7 +1091,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1112,7 +1104,86 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1126,10 +1197,12 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
                     <div class="tab-pane fade" id="v-pills-disabled" role="tabpanel"
-                         aria-labelledby="v-pills-disabled-tab" tabindex="0">   <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                         aria-labelledby="v-pills-disabled-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1142,7 +1215,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1155,7 +1228,165 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1169,132 +1400,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
 
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div></div>
+                    </div>
                     <div class="tab-pane fade" id="v-pills-messages" role="tabpanel"
-                         aria-labelledby="v-pills-messages-tab" tabindex="0">   <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                         aria-labelledby="v-pills-messages-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1307,7 +1418,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1320,7 +1431,165 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1334,132 +1603,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
 
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div></div>
+                    </div>
                     <div class="tab-pane fade" id="v-pills-settings" role="tabpanel"
-                         aria-labelledby="v-pills-settings-tab" tabindex="0">   <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                         aria-labelledby="v-pills-settings-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1472,7 +1621,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1485,7 +1634,165 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1499,132 +1806,13 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
 
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
 
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div></div>
+                    </div>
                     <div class="tab-pane fade" id="p-pills-settings" role="tabpanel"
-                         aria-labelledby="v-pills-settings-tab" tabindex="0">   <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
+                         aria-labelledby="v-pills-settings-tab" tabindex="0">
+                        <div class="row">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1637,7 +1825,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1650,7 +1838,165 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-4  d-flex justify-content-center">
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 px-5 text-center">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6 mt-3 d-flex justify-content-center ">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name py-3 text-center px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
+                                <div class="client-card">
+                                    <div class="client-image py-4 px-5">
+                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
+                                    </div>
+                                    <div class="border-divide">
+
+                                    </div>
+                                    <div class="client-name text-center py-3 px-5">
+                                        <h3>John Due</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-4 col-lg-4 col-xxl-4 col-sm-6  mt-3 d-flex justify-content-center">
                                 <div class="client-card">
                                     <div class="client-image py-4 px-5">
                                         <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
@@ -1664,129 +2010,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
 
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row mt-3">
-                            <div class="col-4 d-flex justify-content-center ">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 text-center px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name text-center py-3 px-5">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-4  d-flex justify-content-center">
-                                <div class="client-card">
-                                    <div class="client-image py-4 px-5">
-                                        <img src="{{asset('frontend/assets/img/client1.png')}}" alt="">
-                                    </div>
-                                    <div class="border-divide">
-
-                                    </div>
-                                    <div class="client-name py-3 px-5 text-center">
-                                        <h3>John Due</h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div></div>
+                    </div>
                 </div>
 
             </div>
@@ -1797,7 +2022,7 @@
         </div>
     </div>
 </section>
-<section class="client pt-4 pb-5" id="" >
+<section id="pricing" class="client pt-4 pb-5" id="" >
     <div class="container">
         <div class="row pt-4">
             <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 text-center">
@@ -1819,7 +2044,7 @@
                     </li>
 
                 </ul>
-                <div class="tab-content pricing rounded  p-4 px-5 " id="pills-tabContent">
+                <div class="tab-content pricing rounded  p-4 " id="pills-tabContent">
                     <div class="tab-pane fade show active " id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
                         <div class="row">
                             <div class="col-8 pricing-heading">
@@ -1842,7 +2067,7 @@
                             <p > {{isset($static->description) ? $static->description:"something wrong"}}</p>
                         </div>
                         <div class="row" >
-                            <div class="col-6 plugin">
+                            <div class="col-12 col-sm-12 col-md-6 col-lg-6 plugin">
                                 <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
                                 <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
                                 <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
@@ -1888,7 +2113,7 @@
                             <p > {{isset($standard->description) ? $standard->description:"something wrong"}}</p>
                         </div>
                         <div class="row" >
-                            <div class="col-6 plugin">
+                            <div class="col-12 col-sm-12 col-md-6 col-lg-6 plugin">
                                 <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
                                 <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
                                 <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
@@ -1933,7 +2158,7 @@
                             <p > {{isset($premium->description) ? $premium->description:"something wrong"}}</p>
                         </div>
                         <div class="row" >
-                            <div class="col-6 plugin">
+                            <div class="col-12 col-sm-12 col-md-6 col-lg-6 plugin">
                                 <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
                                 <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
                                 <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
@@ -2067,13 +2292,13 @@
     </div>
 
 </section>
-<section class="form pt-5">
+<section id="contact"  class="form pt-5">
     <div class="container ">
         <div class="form-heading text-center">
             <p class="font-size-1 mb-0" style="color: var(--highlight)">CONTACT</p>
             <h1 style="font-size: 65px">Contact With Me</h1>
         </div>
-        <div class="row p-3">
+        <div class="row p-md-3 p-sm-0 p-lg-3">
             <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 contact-main">
                 <div class="main-contact ">
                     <div class="contact-hand-img">
@@ -2152,6 +2377,6 @@
         </div>
     </div>
 </section>
-@include('frontend.layouts.head')
+@include('frontend.layouts.script')
 </body>
 </html>
