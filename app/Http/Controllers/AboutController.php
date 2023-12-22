@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\About;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class AboutController extends Controller
 {
@@ -14,12 +15,12 @@ class AboutController extends Controller
      */
     public function index(Request $request)
     {
-        $about = About::where('id', '!=', null);
-        if($request->get('name')){
-            $about->where('name','LIKE',"%".$request->name."%");
+        $edit_data = About::where('id', '!=', null)->first();
+        if ($edit_data) {
+            return view('backend.viewpages.about.edit_view', compact('edit_data'));
+        } else {
+            return view('backend.viewpages.about.edit_view');
         }
-        $abouts = $about->orderBy('id','desc')->paginate(20);
-        return view('backend.viewpages.about.index', compact('abouts'));
     }
 
     /**
@@ -40,17 +41,27 @@ class AboutController extends Controller
      */
     public function store(Request $request)
     {
+
         $request->validate([
             'name' => 'required',
+            'image' => 'required',
         ]);
-//        try {
-        $create = About::create($request->all());
+        $path = public_path('upload/about/');
+        $image_name = null;
+        if ($request->file('image')) {
+//            dd($request->all());
+            $image_file = $request->file('image');
+            $image_name = time() . '.' . $image_file->getClientOriginalExtension();
+            $image_file->move($path, $image_name);
 
+        }
+        $create=About::create([
+            'name'=>$request->name,
+            'image'=>$image_name,
+        ]);
         if ($create) {
-            $response['status'] = true;
-            $response['data'] = '<div class="alert alert-success"><i class="fa fa-check"></i> Data added successfully!</div>';
-//            Session::flash('alert-success', 'Record added successfully!');
-            return response()->json($response, 200);
+            Session::flash('alert-success', 'Record Added successfully!');
+            return redirect( route('about.index'));
         }
     }
 
@@ -86,49 +97,48 @@ class AboutController extends Controller
      * @param  \App\Models\About  $about
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request,$id)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'name' => 'required',
-        ]);
-        $res = About::find($id);
+        $path = public_path('upload/about/');
 
+        $data = About::where('id', $id)->first();
+        $image_name = $data->image;
+        if ($request->file('image')) {
+            $image_file = $request->file('image');
+            $image_name = time() . '.' . $image_file->getClientOriginalExtension();
+            $image_file->move($path, $image_name);
+            if(isset($data->image) && file_exists($path.$data->image)){
+                unlink($path . $data->image);
+            }
+
+        }
+        if ($data){
+            $res=$data->update([
+                'name'=>$request->name,
+                'image'=>$image_name,
+            ]);
+        }
         if ($res) {
-            $res->update($request->all());
-//            Session::flash('alert-success', 'Record updated successfully!');
-            $response['status'] = true;
-            $response['data'] = '<div class="alert alert-success"><i class="fa fa-refresh"></i> Record updated successfully!</div>';
-            return response()->json($response, 200);
+            Session::flash('alert-success', 'Record updated successfully!');
+            return redirect( route('about.index'));
         } else {
-//            Session::flash('alert-warning', 'Something went wrong, please try again!');
-            $response['status'] = false;
-            $response['data'] = '<div class="alert alert-success">Something went wrong, please try again!</div>';
-            return response()->json($response, 200);
+            Session::flash('alert-warning', 'Something went wrong, please try again!');
+            return redirect( route('about.index'));
 
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\About  $about
-     * @return \Illuminate\Http\Response
-     */
     public function destroy($id)
     {
         $res = About::find($id);
 
         if ($res) {
-            $res->forceDelete();
-//            Session::flash('alert-danger', 'Record deleted successfully!');
-            $response['status'] = true;
-            $response['data'] = '<div class="alert alert-danger"><i class="fa fa-times"></i> Record deleted successfully!</div>';
-            return response()->json($response, 200);
+            $res->delete();
+            Session::flash('alert-danger', 'Record deleted successfully!');
+            return redirect( route('about.index'));
         } else {
-//            Session::flash('alert-warning', 'something went wrong, please try again!');
-            $response['status'] = false;
-            $response['data'] = '<div class="alert alert-danger">Something went wrong, please try again!</div>';
-            return response()->json($response, 200);
+            Session::flash('alert-warning', 'something went wrong, please try again!');
+            return redirect( route('about.index'));
 
         }
     }

@@ -3,9 +3,20 @@
 @include('frontend.layouts.head')
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg pt-2 fixed-top navbar-dark bg-dark">
+    <nav class="navbar navbar-expand-lg pt-2 fixed-top navbar-dark">
         <div class="container">
-            <a class="navbar-brand" href="#"><img src="{{asset('frontend/assets/img/logo.png')}}" alt="" /></a>
+            <a class="navbar-brand" href="#">
+                @if(isset($logo->image)?$logo->image:false)
+                    <img
+                        src="{{asset('upload/about/'.$logo->image)}}"
+                        alt=""
+                        class="img-fluid"
+                    />
+                @else
+                    <img src="{{asset('frontend/assets/img/logo.png')}}" alt=""/>
+                @endif
+                  <b>{{isset($logo->name) ? $logo->name:'MY Self'}}</b>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +62,7 @@
                 <div class="hero-Cv">
                     <p class="text-uppercase">{{isset($hero->hi) ? $hero->hi:"something wrong"}}</p>
                     <h1>
-                        {{isset($hero->title) ? $hero->title:'MY Self'}}<span style="color: var(--highlight)"> Noman Nafees</span><br />
+                        {{isset($hero->title) ? $hero->title:'MY Self'}}<span style="color: var(--highlight)"> Noman Nafees</span><br/>
                         <span id="typewriter"></span>
                     </h1>
                     <p class="pt-3">
@@ -74,9 +85,11 @@
                             BEST SKILL ON
                         </h6>
                         <a class="btn social-links" style="margin-left: 0% !important" href=""><img
-                                src="{{asset('frontend/assets/img/icons-01.png')}}" alt="" /></a>
-                        <a class="btn social-links" href=""><img src="{{asset('frontend/assets/img/icons-02.png')}}" alt="" /></a>
-                        <a class="btn social-links" href=""><img src="{{asset('frontend/assets/img/icons-03.png')}}" alt="" /></a>
+                                src="{{asset('frontend/assets/img/icons-01.png')}}" alt=""/></a>
+                        <a class="btn social-links" href=""><img src="{{asset('frontend/assets/img/icons-02.png')}}"
+                                                                 alt=""/></a>
+                        <a class="btn social-links" href=""><img src="{{asset('frontend/assets/img/icons-03.png')}}"
+                                                                 alt=""/></a>
                     </div>
                 </div>
             </div>
@@ -89,7 +102,7 @@
                             class="hero-img img-fluid"
                         />
                     @else
-                        <img class="hero-img" src="{{asset('frontend/assets/img/banner-01.png')}}" alt="" />
+                        <img class="hero-img" src="{{asset('frontend/assets/img/banner-01.png')}}" alt=""/>
                     @endif
 
                 </div>
@@ -105,32 +118,34 @@
         </div>
         <div class="row">
             @foreach($features as $key => $feature)
-            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
-                <div class="features-card rounded  h-100">
-                    <div class="features-card-content">
-                        <div class="logo-features-card">
-                            <i style="font-size:36px">
-{{--                            <i class="fa fa-desktop" style="font-size:36px">--}}
-                                @if(isset($feature->image)?$feature->image:false)
-                                    <img
-                                        src="{{asset('upload/feature/'.$feature->image)}}"
-                                        alt=""
-                                    />
-                                @else
-                                    <img class="hero-img" src="{{asset('frontend/assets/img/banner-01.png')}}" alt="" />
-                                @endif
-                            </i>
-                        </div>
-                        <h3 class="pt-4" style="color: var(--text)">{{isset($feature->card_title) ? $feature->card_title:"something wrong"}}</h3>
-                        <p class="pt-1" style="color: var(--text)">
-                            {{isset($feature->card_description) ? $feature->card_description:"something wrong"}}
-                        </p>
-                        <div class="logo-content pt-2">
-                            <i class="bi bi-arrow-right detail_arrow" style="color: var(--red); opacity: 0"></i>
+                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
+                    <div class="features-card rounded  h-100">
+                        <div class="features-card-content">
+                            <div class="logo-features-card">
+                                <i style="font-size:36px">
+                                    {{--                            <i class="fa fa-desktop" style="font-size:36px">--}}
+                                    @if(isset($feature->image)?$feature->image:false)
+                                        <img
+                                            src="{{asset('upload/feature/'.$feature->image)}}"
+                                            alt=""
+                                        />
+                                    @else
+                                        <img class="hero-img" src="{{asset('frontend/assets/img/banner-01.png')}}"
+                                             alt=""/>
+                                    @endif
+                                </i>
+                            </div>
+                            <h3 class="pt-4"
+                                style="color: var(--text)">{{isset($feature->card_title) ? $feature->card_title:"something wrong"}}</h3>
+                            <p class="pt-1" style="color: var(--text)">
+                                {{isset($feature->card_description) ? $feature->card_description:"something wrong"}}
+                            </p>
+                            <div class="logo-content pt-2">
+                                <i class="bi bi-arrow-right detail_arrow" style="color: var(--red); opacity: 0"></i>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
             @endforeach
         </div>
     </div>
@@ -144,16 +159,26 @@
 
         <div class="portfolio-gallery">
             <div class="row">
+                @foreach($portfolios as $key => $portfolio)
+
                 <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
-                    <a class="inner-main" href="">
-                        <div class="portfolio-inner">
+                    <a class="inner-main"  data-bs-toggle="modal" data-bs-target="#{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}">
+                        <div class="portfolio-inner h-100">
                             <div class="portfolio-img d-flex justify-content-center">
-                                <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt="" />
+                                @if(isset($portfolio->image)?$portfolio->image:false)
+                                    <img
+                                        src="{{asset('upload/portfolio/'.$portfolio->image)}}"
+                                        alt="" class="img-fluid"
+                                    />
+                                @else
+                                    <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt=""/>
+                                @endif
+
                             </div>
                             <div class="portfolio-decripition">
                                 <div class="row pt-3 px-1">
                                     <div class="col-6">
-                                        <p class="font-size-2">DEVELOPMENT</p>
+                                        <p class="font-size-2">{{isset($portfolio->category) ? $portfolio->category:"something wrong"}}</p>
                                     </div>
                                     <div class="col-6 d-flex justify-content-end">
                                         <p>
@@ -163,7 +188,7 @@
                                 </div>
                                 <div class="decripition">
                                     <h4 style="color: var(--red)">
-                                        The services provide for design
+                                        {{isset($portfolio->title) ? $portfolio->title:"something wrong"}}
                                         <br>
                                         <span class="icon-arrow pt-2" style="opacity: 0"><iconify-icon
                                                 icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
@@ -172,68 +197,14 @@
                             </div>
                         </div>
                     </a>
+
                 </div>
-                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
-                    <a class="inner-main" href="">
-                        <div class="portfolio-inner">
-                            <div class="portfolio-img d-flex justify-content-center">
-                                <img src="{{asset('frontend/assets/img/portfolio-02.jpg')}}" alt="" />
-                            </div>
-                            <div class="portfolio-decripition">
-                                <div class="row pt-3 px-1">
-                                    <div class="col-6">
-                                        <p class="font-size-2">APPLICATION</p>
-                                    </div>
-                                    <div class="col-6 d-flex justify-content-end">
-                                        <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 600
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="decripition">
-                                    <h4 style="color: var(--red)">
-                                        The services provide for design
-                                        <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
-                    <a class="inner-main" href="">
-                        <div class="portfolio-inner">
-                            <div class="portfolio-img d-flex justify-content-center">
-                                <img src="{{asset('frontend/assets/img/portfolio-03.jpg')}}" alt="" />
-                            </div>
-                            <div class="portfolio-decripition">
-                                <div class="row pt-3 px-1">
-                                    <div class="col-6">
-                                        <p class="font-size-2">PHOTOSHOP</p>
-                                    </div>
-                                    <div class="col-6 d-flex justify-content-end">
-                                        <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 600
-                                        </p>
-                                    </div>
-                                </div>
-                                <div class="decripition">
-                                    <h4 style="color: var(--red)">
-                                        The services provide for design
-                                        <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
-                                    </h4>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
+                    @endforeach
             </div>
         </div>
     </div>
 </section>
-<section id="resume"  class="resume pt-5 pb-5">
+<section id="resume" class="resume pt-5 pb-5">
     <div class="container">
         <div class="resume-heading text-center pt-4" style="color: var(--red)">
             <p class="mb-0 font-size-1">7+ YEARS OF EXPERIENCE</p>
@@ -288,139 +259,14 @@
                         </div>
                         <div class="resume-content mt-5">
                             @foreach($edus as $key => $edu)
-                            <div
-                                class="resume-content-child-1 rounded ms-4 mt-3 py-2 px-3 resume-content-child-shadow">
-                                <div class="row mt-4 mb-4 px-2">
-                                    <div class="col-10">
-                                        <div class="heading-resume-child-1 px-1">
-                                            <h4 class="fs-4">{{isset($edu->degree) ? $edu->degree:"something wrong"}}</h4>
-                                            <p>{{isset($edu->institute) ? $edu->institute:"something wrong"}} ( {{isset($edu->year) ? $edu->year:"something wrong"}} )</p>
-                                        </div>
-                                    </div>
-                                    <div class="col-2 d-flex justify-content-center align-items-center">
-                                        <div class="heading-resume-child-1">
-                                            <p class="button-resume">4.30/5</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="content-resume mb-4">
-                                    <div class="resume-content-child">
-                                        <div class="resume-content-text pt-3 px-2">
-                                            <p>
-                                                {{isset($edu->description) ? $edu->description:"something wrong"}}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-@endforeach
-                        </div>
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 pt-5">
-                        <div class="tab-content-heading">
-                            <p>2007 - 2010</p>
-                            <h1>Job Experience</h1>
-                        </div>
-                        <div class="resume-content mt-5">
-
-                            @foreach($exps as $key => $exp)
-                                <div
-                                    class="resume-content-child-1 rounded ms-4 mt-3 py-2 px-3 resume-content-child-shadow">
-                                    <div class="row mt-4 mb-4 px-2">
-                                        <div class="col-10">
-                                            <div class="heading-resume-child-1 px-1">
-                                                <h4 class="fs-4">{{isset($exp->seat) ? $exp->seat:"something wrong"}}</h4>
-                                                <p>{{isset($exp->company) ? $exp->company:"something wrong"}} ( {{isset($exp->duration) ? $exp->duration:"something wrong"}} )</p>
-                                            </div>
-                                        </div>
-                                        <div class="col-2 d-flex justify-content-center align-items-center">
-                                            <div class="heading-resume-child-1">
-                                                <p class="button-resume">4.30/5</p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="content-resume mb-4">
-                                        <div class="resume-content-child">
-                                            <div class="resume-content-text pt-3 px-2">
-                                                <p>
-                                                    {{isset($exp->description) ? $exp->description:"something wrong"}}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"
-                 tabindex="0">
-                <div class="row">
-                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
-                        <div class="tab-content-heading pt-5">
-                            <p>Features</p>
-                            <h1>Design Skill</h1>
-                        </div>
-                        @foreach($skills as $key => $skill)
-                        <div class=" mt-3 resume-progress-bar  ">
-                            <p class="pt-3 perc_rel">{{isset($skill->name) ? $skill->name:"something wrong"}}
-                                <span class="percentage"> {{isset($skill->percent) ? $skill->percent:"something wrong"}}% </span>
-                            </p>
-                            <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0"
-                                 aria-valuemin="0" aria-valuemax="100">
-                                <div class="progress-bar" style="width: {{isset($skill->percent) ? $skill->percent:"something wrong"}}%"></div>
-
-                            </div>
-
-                        </div>
-                            @endforeach
-                    </div>
-                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
-
-                        <div class="tab-content-heading pt-5">
-                            <p class="mb-0">Features</p>
-                            <h1>Development Skill</h1>
-                        </div>
-                        <div class=" mt-3 resume-progress-bar ">
-                            @foreach($devskills as $key => $skill)
-                                <div class=" mt-3 resume-progress-bar  ">
-                                    <p class="pt-3 perc_rel">{{isset($skill->name) ? $skill->name:"something wrong"}}
-                                        <span class="percentage"> {{isset($skill->percent) ? $skill->percent:"something wrong"}}% </span>
-                                    </p>
-                                    <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0"
-                                         aria-valuemin="0" aria-valuemax="100">
-                                        <div class="progress-bar" style="width: {{isset($skill->percent) ? $skill->percent:"something wrong"}}%"></div>
-
-                                    </div>
-
-                                </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-
-
-            </div>
-            <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
-                 tabindex="0">
-                <div class="row">
-                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
-                        <div class="tab-content-heading pt-5">
-                            <p>2007 - 2010</p>
-                            <h1>Education Quality</h1>
-                        </div>
-                        <div class="resume-content mt-5">
-                            @foreach($edus as $key => $edu)
                                 <div
                                     class="resume-content-child-1 rounded ms-4 mt-3 py-2 px-3 resume-content-child-shadow">
                                     <div class="row mt-4 mb-4 px-2">
                                         <div class="col-10">
                                             <div class="heading-resume-child-1 px-1">
                                                 <h4 class="fs-4">{{isset($edu->degree) ? $edu->degree:"something wrong"}}</h4>
-                                                <p>{{isset($edu->institute) ? $edu->institute:"something wrong"}} ( {{isset($edu->year) ? $edu->year:"something wrong"}} )</p>
+                                                <p>{{isset($edu->institute) ? $edu->institute:"something wrong"}}
+                                                    ( {{isset($edu->year) ? $edu->year:"something wrong"}} )</p>
                                             </div>
                                         </div>
                                         <div class="col-2 d-flex justify-content-center align-items-center">
@@ -457,7 +303,139 @@
                                         <div class="col-10">
                                             <div class="heading-resume-child-1 px-1">
                                                 <h4 class="fs-4">{{isset($exp->seat) ? $exp->seat:"something wrong"}}</h4>
-                                                <p>{{isset($exp->company) ? $exp->company:"something wrong"}} ( {{isset($exp->duration) ? $exp->duration:"something wrong"}} )</p>
+                                                <p>{{isset($exp->company) ? $exp->company:"something wrong"}}
+                                                    ( {{isset($exp->duration) ? $exp->duration:"something wrong"}} )</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-2 d-flex justify-content-center align-items-center">
+                                            <div class="heading-resume-child-1">
+                                                <p class="button-resume">4.30/5</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="content-resume mb-4">
+                                        <div class="resume-content-child">
+                                            <div class="resume-content-text pt-3 px-2">
+                                                <p>
+                                                    {{isset($exp->description) ? $exp->description:"something wrong"}}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab"
+                 tabindex="0">
+                <div class="row">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
+                        <div class="tab-content-heading pt-5">
+                            <p>Features</p>
+                            <h1>Design Skill</h1>
+                        </div>
+                        @foreach($skills as $key => $skill)
+                            <div class=" mt-3 resume-progress-bar  ">
+                                <p class="pt-3 perc_rel">{{isset($skill->name) ? $skill->name:"something wrong"}}
+                                    <span class="percentage"> {{isset($skill->percent) ? $skill->percent:"something wrong"}}% </span>
+                                </p>
+                                <div class="progress" role="progressbar" aria-label="Basic example" aria-valuenow="0"
+                                     aria-valuemin="0" aria-valuemax="100">
+                                    <div class="progress-bar"
+                                         style="width: {{isset($skill->percent) ? $skill->percent:"something wrong"}}%"></div>
+
+                                </div>
+
+                            </div>
+                        @endforeach
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
+
+                        <div class="tab-content-heading pt-5">
+                            <p class="mb-0">Features</p>
+                            <h1>Development Skill</h1>
+                        </div>
+                        <div class=" mt-3 resume-progress-bar ">
+                            @foreach($devskills as $key => $skill)
+                                <div class=" mt-3 resume-progress-bar  ">
+                                    <p class="pt-3 perc_rel">{{isset($skill->name) ? $skill->name:"something wrong"}}
+                                        <span class="percentage"> {{isset($skill->percent) ? $skill->percent:"something wrong"}}% </span>
+                                    </p>
+                                    <div class="progress" role="progressbar" aria-label="Basic example"
+                                         aria-valuenow="0"
+                                         aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar"
+                                             style="width: {{isset($skill->percent) ? $skill->percent:"something wrong"}}%"></div>
+
+                                    </div>
+
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <div class="tab-pane fade" id="nav-contact" role="tabpanel" aria-labelledby="nav-contact-tab"
+                 tabindex="0">
+                <div class="row">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12">
+                        <div class="tab-content-heading pt-5">
+                            <p>2007 - 2010</p>
+                            <h1>Education Quality</h1>
+                        </div>
+                        <div class="resume-content mt-5">
+                            @foreach($edus as $key => $edu)
+                                <div
+                                    class="resume-content-child-1 rounded ms-4 mt-3 py-2 px-3 resume-content-child-shadow">
+                                    <div class="row mt-4 mb-4 px-2">
+                                        <div class="col-10">
+                                            <div class="heading-resume-child-1 px-1">
+                                                <h4 class="fs-4">{{isset($edu->degree) ? $edu->degree:"something wrong"}}</h4>
+                                                <p>{{isset($edu->institute) ? $edu->institute:"something wrong"}}
+                                                    ( {{isset($edu->year) ? $edu->year:"something wrong"}} )</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-2 d-flex justify-content-center align-items-center">
+                                            <div class="heading-resume-child-1">
+                                                <p class="button-resume">4.30/5</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="content-resume mb-4">
+                                        <div class="resume-content-child">
+                                            <div class="resume-content-text pt-3 px-2">
+                                                <p>
+                                                    {{isset($edu->description) ? $edu->description:"something wrong"}}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 pt-5">
+                        <div class="tab-content-heading">
+                            <p>2007 - 2010</p>
+                            <h1>Job Experience</h1>
+                        </div>
+                        <div class="resume-content mt-5">
+
+                            @foreach($exps as $key => $exp)
+                                <div
+                                    class="resume-content-child-1 rounded ms-4 mt-3 py-2 px-3 resume-content-child-shadow">
+                                    <div class="row mt-4 mb-4 px-2">
+                                        <div class="col-10">
+                                            <div class="heading-resume-child-1 px-1">
+                                                <h4 class="fs-4">{{isset($exp->seat) ? $exp->seat:"something wrong"}}</h4>
+                                                <p>{{isset($exp->company) ? $exp->company:"something wrong"}}
+                                                    ( {{isset($exp->duration) ? $exp->duration:"something wrong"}} )</p>
                                             </div>
                                         </div>
                                         <div class="col-2 d-flex justify-content-center align-items-center">
@@ -694,67 +672,68 @@
             <div class="flickyty-testimonial">
                 <div class="carousel" data-flickity='{ "wrapAround": true ,"prevNextButtons": false }'>
                     @foreach($testimonial as $key => $test)
-                    <div class="carousel-cell">
-                        <div class="row">
-                            <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12">
-                                <div class="image-section ">
-                                    <div class="carsoul-image ">
-                                        <div class="image text-center">
-                                            @if(isset($test->image)?$test->image:false)
-                                                <img
-                                                    src="{{asset('upload/testimonial/'.$test->image)}}"
-                                                    alt=""
-                                                    class="hero-img"
-                                                />
-                                            @else
-                                                <img class="hero-img" src="{{asset('frontend/assets/img/banner-01.png')}}" alt="" />
-                                            @endif
-                                        </div>
-                                        <div class="content-testimonial text-light mt-4">
-                                            <h3> {{isset($test->client_name) ? $test->client_name:"something wrong"}}</h3>
-                                            <article
-                                                style=" color: var(--text-dark) !important; letter-spacing: 1px;">
-                                                {{isset($test->client_post) ? $test->client_post:"something wrong"}}</article>
+                        <div class="carousel-cell">
+                            <div class="row">
+                                <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12">
+                                    <div class="image-section ">
+                                        <div class="carsoul-image ">
+                                            <div class="image text-center">
+                                                @if(isset($test->image)?$test->image:false)
+                                                    <img
+                                                        src="{{asset('upload/testimonial/'.$test->image)}}"
+                                                        alt=""
+                                                        class="hero-img"
+                                                    />
+                                                @else
+                                                    <img class="hero-img"
+                                                         src="{{asset('frontend/assets/img/banner-01.png')}}" alt=""/>
+                                                @endif
+                                            </div>
+                                            <div class="content-testimonial text-light mt-4">
+                                                <h3> {{isset($test->client_name) ? $test->client_name:"something wrong"}}</h3>
+                                                <article
+                                                    style=" color: var(--text-dark) !important; letter-spacing: 1px;">
+                                                    {{isset($test->client_post) ? $test->client_post:"something wrong"}}</article>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12">
-                                <div class="main-testimonial">
-                                    <div class="testimonial-text-content">
-                                        <div class="heading-testimonial-text-content">
-                                            <div class="row">
-                                                <div class="col-8 card-heading ">
-                                                    <h1> {{isset($test->work) ? $test->work:"something wrong"}}</h1>
-                                                    <span> {{isset($test->platform) ? $test->platform:"something wrong"}} -  {{isset($test->duration) ? $test->duration:"something wrong"}}</span>
-                                                </div>
-                                                <div class="col-4">
-                                                    <div class="btn rating " style="">
-                                                        <iconify-icon style="color: var(--highlight)"
-                                                                      icon="ph:star-fill"></iconify-icon>
-                                                        <iconify-icon style="color: var(--highlight)"
-                                                                      icon="ph:star-fill"></iconify-icon>
-                                                        <iconify-icon style="color: var(--highlight)"
-                                                                      icon="ph:star-fill"></iconify-icon>
-                                                        <iconify-icon style="color: var(--highlight)"
-                                                                      icon="ph:star-fill"></iconify-icon>
-                                                        <iconify-icon style="color: var(--highlight)"
-                                                                      icon="ph:star-fill"></iconify-icon>
+                                <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12">
+                                    <div class="main-testimonial">
+                                        <div class="testimonial-text-content">
+                                            <div class="heading-testimonial-text-content">
+                                                <div class="row">
+                                                    <div class="col-8 card-heading ">
+                                                        <h1> {{isset($test->work) ? $test->work:"something wrong"}}</h1>
+                                                        <span> {{isset($test->platform) ? $test->platform:"something wrong"}} -  {{isset($test->duration) ? $test->duration:"something wrong"}}</span>
+                                                    </div>
+                                                    <div class="col-4">
+                                                        <div class="btn rating " style="">
+                                                            <iconify-icon style="color: var(--highlight)"
+                                                                          icon="ph:star-fill"></iconify-icon>
+                                                            <iconify-icon style="color: var(--highlight)"
+                                                                          icon="ph:star-fill"></iconify-icon>
+                                                            <iconify-icon style="color: var(--highlight)"
+                                                                          icon="ph:star-fill"></iconify-icon>
+                                                            <iconify-icon style="color: var(--highlight)"
+                                                                          icon="ph:star-fill"></iconify-icon>
+                                                            <iconify-icon style="color: var(--highlight)"
+                                                                          icon="ph:star-fill"></iconify-icon>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <div class="paragraph-testimonial">
-                                            <p>
-                                                {{isset($test->sub_title) ? $test->sub_title:"something wrong"}}
-                                            </p>
+                                            <div class="paragraph-testimonial">
+                                                <p>
+                                                    {{isset($test->sub_title) ? $test->sub_title:"something wrong"}}
+                                                </p>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                        @endforeach
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -772,22 +751,28 @@
                      aria-orientation="vertical">
                     <button class="nav-link active" id="v-pills-home-tab" data-bs-toggle="pill"
                             data-bs-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home"
-                            aria-selected="true">JavaScript</button>
+                            aria-selected="true">JavaScript
+                    </button>
                     <button class="nav-link" id="v-pills-profile-tab" data-bs-toggle="pill"
                             data-bs-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile"
-                            aria-selected="false">Product Design</button>
+                            aria-selected="false">Product Design
+                    </button>
                     <button class="nav-link" id="v-pills-disabled-tab" data-bs-toggle="pill"
                             data-bs-target="#v-pills-disabled" type="button" role="tab" aria-controls="v-pills-f"
-                            aria-selected="false">Wordpress</button>
+                            aria-selected="false">Wordpress
+                    </button>
                     <button class="nav-link" id="v-pills-messages-tab" data-bs-toggle="pill"
                             data-bs-target="#v-pills-messages" type="button" role="tab" aria-controls="v-pills-messages"
-                            aria-selected="false">Html to React</button>
+                            aria-selected="false">Html to React
+                    </button>
                     <button class="nav-link" id="v-pills-settings-tab" data-bs-toggle="pill"
                             data-bs-target="#v-pills-settings" type="button" role="tab" aria-controls="v-pills-settings"
-                            aria-selected="false">React to Laravel</button>
+                            aria-selected="false">React to Laravel
+                    </button>
                     <button class="nav-link" id="p-pills-settings-tab" data-bs-toggle="pill"
                             data-bs-target="#p-pills-settings" type="button" role="tab" aria-controls="v-pills-settings"
-                            aria-selected="false">Python</button>
+                            aria-selected="false">Python
+                    </button>
                 </div>
             </div>
             <div class="col-12 col-md-8 col-lg-8 col-xxl-8 col-sm-12">
@@ -2022,7 +2007,7 @@
         </div>
     </div>
 </section>
-<section id="pricing" class="client pt-4 pb-5" id="" >
+<section id="pricing" class="client pt-4 pb-5" id="">
     <div class="container">
         <div class="row pt-4">
             <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 text-center">
@@ -2034,18 +2019,28 @@
             <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12">
                 <ul class="nav nav-pills  d-flex justify-content-between" id="pills-tab" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home" aria-selected="true">Static</button>
+                        <button class="nav-link active" id="pills-home-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home"
+                                aria-selected="true">Static
+                        </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">Standard</button>
+                        <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile"
+                                aria-selected="false">Standard
+                        </button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill" data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact" aria-selected="false">Premium</button>
+                        <button class="nav-link" id="pills-contact-tab" data-bs-toggle="pill"
+                                data-bs-target="#pills-contact" type="button" role="tab" aria-controls="pills-contact"
+                                aria-selected="false">Premium
+                        </button>
                     </li>
 
                 </ul>
                 <div class="tab-content pricing rounded  p-4 " id="pills-tabContent">
-                    <div class="tab-pane fade show active " id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab" tabindex="0">
+                    <div class="tab-pane fade show active " id="pills-home" role="tabpanel"
+                         aria-labelledby="pills-home-tab" tabindex="0">
                         <div class="row">
                             <div class="col-8 pricing-heading">
                                 <h1>
@@ -2064,35 +2059,40 @@
                             </div>
                         </div>
                         <div class="pricing-heading pt-2">
-                            <p > {{isset($static->description) ? $static->description:"something wrong"}}</p>
+                            <p> {{isset($static->description) ? $static->description:"something wrong"}}</p>
                         </div>
-                        <div class="row" >
+                        <div class="row">
                             <div class="col-12 col-sm-12 col-md-6 col-lg-6 plugin">
-                                <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Content Upload</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
+                                <p><span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> Responsive Design</p>
+                                <p><span><i class="bi bi-check2"></i></span> Content Upload</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="col-6  plugin">
-                                <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Content Upload</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
+                                <p><span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> Responsive Design</p>
+                                <p><span><i class="bi bi-check2"></i></span> Content Upload</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="order-button d-flex align-items-center justify-content-center">
                                 <a class="btn w-100 " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
                             </div>
                             <div class="delivery d-flex justify-content-center align-items-center pt-3">
-                                <p style="padding-right: 10px"> <span style="padding-right: 2px"><i class="bi bi-clock"></i></span > Days Delivery</p> <p><span
-                                        style="padding-right: 5px"><i class="bi bi-activity"></i></span>Unlimited Revission</p>
+                                <p style="padding-right: 10px"><span style="padding-right: 2px"><i
+                                            class="bi bi-clock"></i></span> Days Delivery</p>
+                                <p><span
+                                        style="padding-right: 5px"><i class="bi bi-activity"></i></span>Unlimited
+                                    Revission</p>
                             </div>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">  <div class="row">
+                    <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab"
+                         tabindex="0">
+                        <div class="row">
                             <div class="col-8 pricing-heading">
                                 <h1>
                                     {{isset($standard->title) ? $standard->title:"something wrong"}}
@@ -2104,40 +2104,46 @@
                             <div class="col-4">
                                 <div class="btn">
                                     <p class="btn-pricing" style="color: var(--highlight)">
-                                       {{isset($standard->price) ? $standard->price:"something wrong"}}
+                                        {{isset($standard->price) ? $standard->price:"something wrong"}}
                                     </p>
                                 </div>
                             </div>
                         </div>
                         <div class="pricing-heading pt-2">
-                            <p > {{isset($standard->description) ? $standard->description:"something wrong"}}</p>
+                            <p> {{isset($standard->description) ? $standard->description:"something wrong"}}</p>
                         </div>
-                        <div class="row" >
+                        <div class="row">
                             <div class="col-12 col-sm-12 col-md-6 col-lg-6 plugin">
-                                <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Content Upload</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
+                                <p><span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> Responsive Design</p>
+                                <p><span><i class="bi bi-check2"></i></span> Content Upload</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="col-6  plugin">
-                                <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Content Upload</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
+                                <p><span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> Responsive Design</p>
+                                <p><span><i class="bi bi-check2"></i></span> Content Upload</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="order-button d-flex align-items-center justify-content-center">
                                 <a class="btn w-100 " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
                             </div>
                             <div class="delivery d-flex justify-content-center align-items-center pt-3">
-                                <p style="padding-right: 10px"> <span style="padding-right: 2px"><i class="bi bi-clock"></i></span > Days Delivery</p> <p><span
-                                        style="padding-right: 5px"><i class="bi bi-activity"></i></span>Unlimited Revission</p>
+                                <p style="padding-right: 10px"><span style="padding-right: 2px"><i
+                                            class="bi bi-clock"></i></span> Days Delivery</p>
+                                <p><span
+                                        style="padding-right: 5px"><i class="bi bi-activity"></i></span>Unlimited
+                                    Revission</p>
                             </div>
-                        </div></div>
-                    <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab" tabindex="0">  <div class="row">
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="pills-contact" role="tabpanel" aria-labelledby="pills-contact-tab"
+                         tabindex="0">
+                        <div class="row">
                             <div class="col-8 pricing-heading">
                                 <h1>
                                     {{isset($premium->title) ? $premium->title:"something wrong"}}
@@ -2155,33 +2161,37 @@
                             </div>
                         </div>
                         <div class="pricing-heading pt-2">
-                            <p > {{isset($premium->description) ? $premium->description:"something wrong"}}</p>
+                            <p> {{isset($premium->description) ? $premium->description:"something wrong"}}</p>
                         </div>
-                        <div class="row" >
+                        <div class="row">
                             <div class="col-12 col-sm-12 col-md-6 col-lg-6 plugin">
-                                <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Content Upload</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
+                                <p><span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> Responsive Design</p>
+                                <p><span><i class="bi bi-check2"></i></span> Content Upload</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="col-6  plugin">
-                                <p> <span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span>  Responsive Design</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Content Upload</p>
-                                <p> <span><i class="bi bi-check2"></i></span> Design Customization</p>
-                                <p> <span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
+                                <p><span><i class="bi bi-check2"></i></span> 1 Page with Elementor</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> Responsive Design</p>
+                                <p><span><i class="bi bi-check2"></i></span> Content Upload</p>
+                                <p><span><i class="bi bi-check2"></i></span> Design Customization</p>
+                                <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="order-button d-flex align-items-center justify-content-center">
                                 <a class="btn w-100 " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
                             </div>
                             <div class="delivery d-flex justify-content-center align-items-center pt-3">
-                                <p style="padding-right: 10px"> <span style="padding-right: 2px"><i class="bi bi-clock"></i></span > Days Delivery</p> <p><span
-                                        style="padding-right: 5px"><i class="bi bi-activity"></i></span>Unlimited Revission</p>
+                                <p style="padding-right: 10px"><span style="padding-right: 2px"><i
+                                            class="bi bi-clock"></i></span> Days Delivery</p>
+                                <p><span
+                                        style="padding-right: 5px"><i class="bi bi-activity"></i></span>Unlimited
+                                    Revission</p>
                             </div>
-                        </div></div>
+                        </div>
+                    </div>
 
                 </div>
 
@@ -2203,39 +2213,42 @@
         </div>
         <div class="row pt-5">
             <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12">
-                <a class="inner-main" href="">
-                    <div class="portfolio-inner">
-                        <div class="portfolio-img d-flex justify-content-center">
-                            <img src="{{asset('frontend/assets/img/blog-01.jpg')}}" alt="" />
-                        </div>
-                        <div class="portfolio-decripition">
-                            <div class="row pt-3 px-1">
-                                <div class="col-6">
-                                    <p class="font-size ">CANADA</p>
-                                </div>
-                                <div class="col-6 d-flex justify-content-end">
-                                    <p class="font-size-1">
-                                        <span style="padding-right: 2px"><i class="bi bi-clock"></i></span >2 min read
-                                    </p>
-                                </div>
+                <button class="btn btn-primary" data-bs-target="#exampleModalToggle" data-bs-toggle="modal">
+                    <a class="inner-main" href="">
+                        <div class="portfolio-inner">
+                            <div class="portfolio-img d-flex justify-content-center">
+                                <img src="{{asset('frontend/assets/img/blog-01.jpg')}}" alt=""/>
                             </div>
-                            <div class="decripition blog-decripition">
-                                <h4 style="color: var(--red)">
-                                    T-shirt design is the part of design
+                            <div class="portfolio-decripition">
+                                <div class="row pt-3 px-1">
+                                    <div class="col-6">
+                                        <p class="font-size ">CANADA</p>
+                                    </div>
+                                    <div class="col-6 d-flex justify-content-end">
+                                        <p class="font-size-1">
+                                            <span style="padding-right: 2px"><i class="bi bi-clock"></i></span>2 min read
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="decripition blog-decripition">
+                                    <h4 style="color: var(--red)">
+                                        T-shirt design is the part of design
 
-                                    <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                            icon="ep:top-right" ></iconify-icon></span>
-                                </h4>
+                                        <span class="icon-arrow" style="opacity: 0"><iconify-icon
+                                                icon="ep:top-right"></iconify-icon></span>
+                                    </h4>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </a>
+                    </a>
+                </button>
+
             </div>
             <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12">
-                <a class="inner-main" href="">
+                <a class="inner-main" href="" >
                     <div class="portfolio-inner">
                         <div class="portfolio-img d-flex justify-content-center">
-                            <img src="{{asset('frontend/assets/img/blog-02.jpg')}}" alt="" />
+                            <img src="{{asset('frontend/assets/img/blog-02.jpg')}}" alt=""/>
                         </div>
                         <div class="portfolio-decripition">
                             <div class="row pt-3 px-1">
@@ -2244,7 +2257,7 @@
                                 </div>
                                 <div class="col-6 d-flex justify-content-end">
                                     <p class="font-size-1">
-                                        <span style="padding-right: 2px"><i class="bi bi-clock"></i></span >2 hour read
+                                        <span style="padding-right: 2px"><i class="bi bi-clock"></i></span>2 hour read
                                     </p>
                                 </div>
                             </div>
@@ -2252,7 +2265,7 @@
                                 <h4 style="color: var(--red)">
                                     The services provide for design
                                     <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                            icon="ep:top-right" ></iconify-icon></span>
+                                            icon="ep:top-right"></iconify-icon></span>
                                 </h4>
                             </div>
                         </div>
@@ -2272,7 +2285,7 @@
                                 </div>
                                 <div class="col-6 d-flex justify-content-end">
                                     <p class="font-size-1">
-                                        <span style="padding-right: 2px"><i class="bi bi-clock"></i></span >5 min read
+                                        <span style="padding-right: 2px"><i class="bi bi-clock"></i></span>5 min read
                                     </p>
                                 </div>
                             </div>
@@ -2281,7 +2294,7 @@
                                     Mobile app landing design & app
                                     maintain
                                     <span class="icon-arrow" style="opacity: 0"><iconify-icon
-                                            icon="ep:top-right" ></iconify-icon></span>
+                                            icon="ep:top-right"></iconify-icon></span>
                                 </h4>
                             </div>
                         </div>
@@ -2292,7 +2305,7 @@
     </div>
 
 </section>
-<section id="contact"  class="form pt-5">
+<section id="contact" class="form pt-5">
     <div class="container ">
         <div class="form-heading text-center">
             <p class="font-size-1 mb-0" style="color: var(--highlight)">CONTACT</p>
@@ -2310,18 +2323,30 @@
                         <p>{{isset($infos->description) ? $infos->description:'MY Self'}}</p>
                     </div>
                     <div class="contact-detail">
-                        <p><span style="color: var(--text-dark)!important;">Phone:</span> <a class="detail" href="">{{isset($infos->phone) ? $infos->phone:'MY Self'}}</a> </p>
-                        <p><span style="color: var(--text-dark)!important;">Email:</span> <a class="detail" href="">{{isset($infos->email) ? $infos->email:'MY Self'}}</a></p>
-                        <p><span style="color: var(--text-dark)!important;">Address:</span> <a class="detail" href="">{{isset($infos->address) ? $infos->address:'MY Self'}}</a></p>
+                        <p><span style="color: var(--text-dark)!important;">Phone:</span> <a class="detail"
+                                                                                             href="">{{isset($infos->phone) ? $infos->phone:'MY Self'}}</a>
+                        </p>
+                        <p><span style="color: var(--text-dark)!important;">Email:</span> <a class="detail"
+                                                                                             href="">{{isset($infos->email) ? $infos->email:'MY Self'}}</a>
+                        </p>
+                        <p><span style="color: var(--text-dark)!important;">Address:</span> <a class="detail"
+                                                                                               href="">{{isset($infos->address) ? $infos->address:'MY Self'}}</a>
+                        </p>
                     </div>
                     <div class="social-media-buttton">
                         <p>FIND WITH ME</p>
                         <div class="button-social-links">
                             <div class="row">
                                 <div class="col-7 d-flex justify-content-between d ">
-                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href=""><iconify-icon icon="lucide:facebook"></iconify-icon></a>
-                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href=""><iconify-icon icon="lucide:linkedin"></iconify-icon></a>
-                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href=""><iconify-icon icon="mdi:instagram"></iconify-icon></a>
+                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href="">
+                                        <iconify-icon icon="lucide:facebook"></iconify-icon>
+                                    </a>
+                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href="">
+                                        <iconify-icon icon="lucide:linkedin"></iconify-icon>
+                                    </a>
+                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href="">
+                                        <iconify-icon icon="mdi:instagram"></iconify-icon>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -2333,43 +2358,44 @@
                     <div class="form main-contact  pb-2">
                         <form action="{{url('contact')}}" method="post">
                             @csrf
-                        <div class="row">
-                            <div class="col-6">
-                                <label class="pb-2 pt-2" for="">YOU NAME</label>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label class="pb-2 pt-2" for="">YOU NAME</label>
+                                    <br>
+                                    <input class="form-control" type="text" name="name">
+                                    @error('name')
+                                    <span class="text-danger">{{$message}}*</span>
+                                    @enderror
+                                </div>
+                                <div class="col-6">
+                                    <label class="pb-2 pt-2" for="">PHONE NUMBER</label>
+                                    <br>
+                                    <input class="form-control" type="text" name="phone">
+                                    @error('phone')
+                                    <span class="text-danger">{{$message}}*</span>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div>
+                                <label class="pb-2 pt-2" for="">EMAIL</label>
                                 <br>
-                                <input class="form-control" type="text" name="name">
-                                @error('name')
+                                <input class="form-control " type="email" name="email">
+                                @error('email')
                                 <span class="text-danger">{{$message}}*</span>
                                 @enderror
                             </div>
-                            <div class="col-6">
-                                <label class="pb-2 pt-2" for="">PHONE NUMBER</label>
+                            <div class="">
+                                <label class="pb-2 pt-2" for="">YOUR MESSAGE</label>
                                 <br>
-                                <input class="form-control" type="text" name="phone">
-                                @error('phone')
+                                <textarea class="form-control" name="message" cols="40" rows="10"></textarea>
+                                @error('message')
                                 <span class="text-danger">{{$message}}*</span>
                                 @enderror
                             </div>
-                        </div>
-                        <div>
-                            <label class="pb-2 pt-2" for="">EMAIL</label>
-                            <br>
-                            <input class="form-control "  type="email" name="email">
-                            @error('email')
-                            <span class="text-danger">{{$message}}*</span>
-                            @enderror
-                        </div>
-                        <div class="">
-                            <label class="pb-2 pt-2" for="">YOUR MESSAGE</label>
-                            <br>
-                            <textarea class="form-control" name="message"  cols="40" rows="10"></textarea>
-                            @error('message')
-                            <span class="text-danger">{{$message}}*</span>
-                            @enderror
-                        </div>
-                        <div class="send-button d-flex align-items-center justify-content-center">
-                            <a class="btn w-100 form-control " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
-                        </div>
+                            <div class="send-button d-flex align-items-center justify-content-center">
+                                <a class="btn w-100 form-control " href=""> Order Now <span><i
+                                            class="bi bi-arrow-right"></i></span></a>
+                            </div>
                         </form>
                     </div>
                 </div>
@@ -2377,6 +2403,65 @@
         </div>
     </div>
 </section>
+
+
+
+
+<div class="modal fade" id="exampleModalToggle" aria-hidden="true" aria-labelledby="exampleModalToggleLabel" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalToggleLabel">Modal 1</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Show a second modal and hide this one with the button below.
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-bs-target="#exampleModalToggle2" data-bs-toggle="modal">Open second modal</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@foreach($portfolios as $key => $portfolio)
+
+<div class="modal fade" id="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+               <div class="container">
+                   <div class="row">
+                       <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                           @if(isset($portfolio->image)?$portfolio->image:false)
+                               <img
+                                   src="{{asset('upload/portfolio/'.$portfolio->image)}}"
+                                   alt="" class="img-fluid rounded-3 shadow"
+                               />
+                           @else
+                               <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt="" class="img-fluid rounded-3 shadow"/>
+                           @endif
+
+
+                       </div>
+                       <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                           <small>{{isset($portfolio->category) ? $portfolio->category:'something wrong'}}</small>
+                          <h1>
+                              {{isset($portfolio->modal_title) ? $portfolio->modal_title:'something wrong'}}
+                          </h1>
+                           <p> {{isset($portfolio->description) ? $portfolio->description:'something wrong'}}</p>
+                       </div>
+                   </div>
+               </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endforeach
 @include('frontend.layouts.script')
 </body>
 </html>

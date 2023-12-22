@@ -4,7 +4,7 @@
     <a href="#" class="brand-link text-center">
         {{--        <img src="{{asset('frontend/assets/imgs/avatar.jpeg')}}"--}}
         {{--             alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">--}}
-{{--        <span class="brand-text font-weight-light">Noman Nafees</span>--}}
+        <span class="brand-text font-weight-light">Noman Nafees</span>
     </a>
 
     <!-- Sidebar -->
@@ -12,16 +12,16 @@
         <!-- Sidebar user panel (optional) -->
 
         <!-- SidebarSearch Form -->
-        <div class="form-inline">
-            <div class="input-group" data-widget="sidebar-search">
-                <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">
-                <div class="input-group-append">
-                    <button class="btn btn-sidebar">
-                        <i class="fas fa-search fa-fw"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+{{--        <div class="form-inline">--}}
+{{--            <div class="input-group" data-widget="sidebar-search">--}}
+{{--                <input class="form-control form-control-sidebar" type="search" placeholder="Search" aria-label="Search">--}}
+{{--                <div class="input-group-append">--}}
+{{--                    <button class="btn btn-sidebar">--}}
+{{--                        <i class="fas fa-search fa-fw"></i>--}}
+{{--                    </button>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
 
         <!-- Sidebar Menu -->
         <nav class="mt-2">
@@ -72,7 +72,7 @@
                     <a href="{{route('about.index')}}" class="nav-link">
                         <i class="nav-icon fas fa-th"></i>
                         <p>
-                            About
+                            Logo
                         </p>
                     </a>
                 </li>
@@ -121,6 +121,14 @@
                         <i class="nav-icon fas fa-th"></i>
                         <p>
                             Testimonial
+                        </p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{route('portfolio.index')}}" class="nav-link">
+                        <i class="nav-icon fas fa-th"></i>
+                        <p>
+                            Portfolio
                         </p>
                     </a>
                 </li>

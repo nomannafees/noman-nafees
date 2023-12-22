@@ -16,6 +16,7 @@ class CreateAboutsTable extends Migration
         Schema::create('abouts', function (Blueprint $table) {
             $table->id();
             $table->text('name')->nullable();
+            $table->string('image')->nullable();
             $table->timestamps();
         });
     }

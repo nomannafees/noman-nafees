@@ -10,6 +10,7 @@ use App\Models\Feature;
 use App\Models\Hero;
 use App\Models\Info;
 use App\Models\Message;
+use App\Models\Portfolio;
 use App\Models\PremiumPricing;
 use App\Models\Skill;
 use App\Models\StandardPricing;
@@ -45,6 +46,7 @@ class FrontendController extends Controller
     public function index(Request $request)
     {
         $hero = Hero::where('id', '!=', null)->first();
+        $logo = About::where('id', '!=', null)->first();
         $infos = Info::where('id', '!=', null)->first();
         $static = StaticPricing::where('id', '!=', null)->first();
         $standard = StandardPricing::where('id', '!=', null)->first();
@@ -64,11 +66,6 @@ class FrontendController extends Controller
             $about->where('name', 'LIKE', "%" . $request->name . "%");
         }
         $edus = $about->orderBy('id', 'desc')->paginate(20);
-        $about = About::where('id', '!=', null);
-        if ($request->get('name')) {
-            $about->where('name', 'LIKE', "%" . $request->name . "%");
-        }
-        $abouts = $about->orderBy('id', 'desc')->paginate(20);
         $skill = Skill::where('id', '!=', null);
         if ($request->get('name')) {
             $skill->where('name', 'LIKE', "%" . $request->name . "%");
@@ -84,7 +81,12 @@ class FrontendController extends Controller
             $skill->where('name', 'LIKE', "%" . $request->name . "%");
         }
         $testimonial = $skill->get();
-        return view('frontend.index', compact('abouts', 'infos', 'exps', 'edus', 'skills', 'hero', 'features', 'devskills', 'testimonial', 'static', 'standard', 'premium'));
+        $skill = Portfolio::where('id', '!=', null);
+        if ($request->get('name')) {
+            $skill->where('name', 'LIKE', "%" . $request->name . "%");
+        }
+        $portfolios = $skill->get();
+        return view('frontend.index', compact('logo', 'infos', 'exps', 'edus', 'skills', 'hero', 'features', 'devskills', 'testimonial', 'static', 'standard', 'premium','portfolios'));
     }
 }
 
