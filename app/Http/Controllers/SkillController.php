@@ -18,7 +18,7 @@ class SkillController extends Controller
         if($request->get('name')){
             $skill->where('name','LIKE',"%".$request->name."%");
         }
-        $datas = $skill->orderBy('order')->paginate(20);
+        $datas = $skill->paginate(20);
         return view('backend.viewpages.skill.index', compact('datas'));
     }
 
