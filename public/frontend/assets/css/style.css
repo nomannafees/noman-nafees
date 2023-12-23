@@ -625,7 +625,7 @@ content-testimonial article {
     border: var(--bs-border-width) solid #212428 !important;
     background-color: var(--input);
     box-shadow: var(--input-shadow);
-    padding: 13px 0;
+    padding: 13px 10px;
     color: white !important;
 }
 
@@ -717,7 +717,7 @@ content-testimonial article {
 }
 
 .send-button a:hover {
-    color: var(--highlight);
+    color: var(--highlight) !important;
     transform: translateY(-5px);
     box-shadow: var(--);
 }

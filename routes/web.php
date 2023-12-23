@@ -41,5 +41,5 @@ Route::resource('/static-pricing', App\Http\Controllers\StaticPricingController:
 Route::resource('/standard-pricing', App\Http\Controllers\StandardPricingController::class);
 Route::resource('/premium-pricing', App\Http\Controllers\PremiumPricingController::class);
 Route::resource('/message', App\Http\Controllers\MessageController::class);
-Route::resource('/portfolio', App\Http\Controllers\PortfolFioController::class);
+Route::resource('/portfolio', App\Http\Controllers\PortfolioController::class);
 //Route::get('/contact', [App\Http\Controllers\FrontendController::class, 'contact'])->name('contact');

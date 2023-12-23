@@ -1,7 +1,7 @@
 // The typewriter element
 var typeWriterElement = document.getElementById('typewriter');
 
-// The TextArray: 
+// The TextArray:
 var textArray = ["Developer.",
 " Developer.",  "Professional Coder."];
 
@@ -9,7 +9,7 @@ var textArray = ["Developer.",
 // var textArray = typeWriterElement.getAttribute('data-array');
 
 
-// function to generate the backspace effect 
+// function to generate the backspace effect
 function delWriter(text, i, cb) {
 	if (i >= 0 ) {
 		typeWriterElement.innerHTML = text.substring(0, i--);
@@ -17,7 +17,7 @@ function delWriter(text, i, cb) {
  		var rndBack = 0 + Math.random() * 100;
 		setTimeout(function() {
 			delWriter(text, i, cb);
-		},rndBack); 
+		},rndBack);
 	} else if (typeof cb == 'function') {
 		setTimeout(cb,10);
 	}
@@ -29,7 +29,7 @@ function typeWriter(text, i, cb) {
 		typeWriterElement.innerHTML = text.substring(0, i++);
 		// generate a random Number to emulate Typing on the Keyboard.
 		var rndTyping = 250 - Math.random() * 100;
-		setTimeout( function () { 
+		setTimeout( function () {
 			typeWriter(text, i++, cb)
 		},rndTyping);
 	} else if (i === text.length+1) {
@@ -49,7 +49,7 @@ function StartWriter(i) {
 		typeWriter(textArray[i], 0, function () {
 			StartWriter(i+1);
 		});
-	}  
+	}
 };
 // wait one second then start the typewriter
 setTimeout( function () {
@@ -64,4 +64,4 @@ window.addEventListener("scroll", function() {
       header.classList.remove("scroll-color-change");
     }
   });
-  
+
