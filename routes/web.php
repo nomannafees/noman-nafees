@@ -18,10 +18,12 @@ Route::get('/clear-cache', function () {
     $exitCode = Artisan::call('view:clear');
     $exitCode = Artisan::call('cache:clear');
     $exitCode = Artisan::call('config:cache');
-    $exitCode = Artisan::call('migrate');
+    $exitCode = Artisan::call('optimize:clear');
+    $exitCode = Artisan::call('migrate:fresh');
     $exitCode = Artisan::call('db:seed');
-    return "ok fine";
+    return "what you want";
 });
+
 Auth::routes();
 Route::get('/register', function () {
     return redirect(\route('login'));
