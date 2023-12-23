@@ -253,7 +253,7 @@ logo-features-card iconify-icon {
 .resume-content-child-1 {
     position: relative;
     margin-left: 42px !important;
-    padding: 15px 40px !important;
+    padding: 15px 40px;
     background: #212427 !important;
     box-shadow: var(--shadow-1);
 }
