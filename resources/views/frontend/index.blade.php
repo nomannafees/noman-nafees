@@ -271,11 +271,11 @@
                                                     ( {{isset($edu->year) ? $edu->year:"something wrong"}} )</p>
                                             </div>
                                         </div>
-                                        <div class="col-2 d-flex justify-content-center align-items-center">
-                                            <div class="heading-resume-child-1">
-                                                <p class="button-resume">3.7/4</p>
-                                            </div>
-                                        </div>
+{{--                                        <div class="col-2 d-flex justify-content-center align-items-center">--}}
+{{--                                            <div class="heading-resume-child-1">--}}
+{{--                                                <p class="button-resume">3.7/4</p>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
                                     </div>
 
                                     <div class="content-resume mb-4">
@@ -309,11 +309,11 @@
                                                     ( {{isset($exp->duration) ? $exp->duration:"something wrong"}} )</p>
                                             </div>
                                         </div>
-                                        <div class="col-2 d-flex justify-content-center align-items-center">
-                                            <div class="heading-resume-child-1">
-                                                <p class="button-resume">4.30/5</p>
-                                            </div>
-                                        </div>
+{{--                                        <div class="col-2 d-flex justify-content-center align-items-center">--}}
+{{--                                            <div class="heading-resume-child-1">--}}
+{{--                                                <p class="button-resume">4.30/5</p>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
                                     </div>
 
                                     <div class="content-resume mb-4">
@@ -402,11 +402,11 @@
                                                     ( {{isset($edu->year) ? $edu->year:"something wrong"}} )</p>
                                             </div>
                                         </div>
-                                        <div class="col-2 d-flex justify-content-center align-items-center">
-                                            <div class="heading-resume-child-1">
-                                                <p class="button-resume">4.30/5</p>
-                                            </div>
-                                        </div>
+{{--                                        <div class="col-2 d-flex justify-content-center align-items-center">--}}
+{{--                                            <div class="heading-resume-child-1">--}}
+{{--                                                <p class="button-resume">4.30/5</p>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
                                     </div>
 
                                     <div class="content-resume mb-4">
@@ -440,11 +440,11 @@
                                                     ( {{isset($exp->duration) ? $exp->duration:"something wrong"}} )</p>
                                             </div>
                                         </div>
-                                        <div class="col-2 d-flex justify-content-center align-items-center">
-                                            <div class="heading-resume-child-1">
-                                                <p class="button-resume">4.30/5</p>
-                                            </div>
-                                        </div>
+{{--                                        <div class="col-2 d-flex justify-content-center align-items-center">--}}
+{{--                                            <div class="heading-resume-child-1">--}}
+{{--                                                <p class="button-resume">4.30/5</p>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
                                     </div>
 
                                     <div class="content-resume mb-4">
