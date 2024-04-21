@@ -73,10 +73,16 @@ html {
 
 .social-links {
     color: white;
-    padding: 10px 20px;
     margin: 0 10px;
     background-color: var(--background-color-1) !important;
     box-shadow: var(--shadow-1);
+    transition: 0.30s ease;
+    padding: 10px 23px !important;
+    font-size: 17px;
+}
+.social-links:hover {
+    /*color: var(--highlight) !important;*/
+    transform: translate3d(0, -10%, 0);
 }
 
 .social-links img {
@@ -730,7 +736,7 @@ content-testimonial article {
 }
 
 .button-social-links .row .col-7 .btn:hover {
-    color: var(--highlight) !important;
+    /*color: var(--highlight) !important;*/
     transform: translate3d(0, -10%, 0);
 }
 

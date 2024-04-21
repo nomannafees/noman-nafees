@@ -15,7 +15,7 @@
                 @else
                     <img src="{{asset('frontend/assets/img/logo.png')}}" alt=""/>
                 @endif
-                  <b>{{isset($logo->name) ? $logo->name:'MY Self'}}</b>
+                <b>{{isset($logo->name) ? $logo->name:'MY Self'}}</b>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
@@ -161,46 +161,46 @@
             <div class="row">
                 @foreach($portfolios as $key => $portfolio)
 
-                <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
-                    <a class="inner-main" href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" target="_blank">
-                        <div class="portfolio-inner h-100">
-                            <div class="portfolio-img d-flex justify-content-center">
-                                @if(isset($portfolio->image)?$portfolio->image:false)
-                                    <img
-                                        src="{{asset('upload/portfolio/'.$portfolio->image)}}"
-                                        alt="" class="img-fluid"
-                                    />
-                                @else
-                                    <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt=""/>
-                                @endif
+                    <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
+                        <a class="inner-main" href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" target="_blank">
+                            <div class="portfolio-inner h-100">
+                                <div class="portfolio-img d-flex justify-content-center">
+                                    @if(isset($portfolio->image)?$portfolio->image:false)
+                                        <img
+                                            src="{{asset('upload/portfolio/'.$portfolio->image)}}"
+                                            alt="" class="img-fluid"
+                                        />
+                                    @else
+                                        <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt=""/>
+                                    @endif
 
-                            </div>
-                            <div class="portfolio-decripition">
-                                <div class="row pt-3 px-1">
-                                    <div class="col-6">
-                                        <p class="font-size-2">{{isset($portfolio->category) ? $portfolio->category:"something wrong"}}</p>
+                                </div>
+                                <div class="portfolio-decripition">
+                                    <div class="row pt-3 px-1">
+                                        <div class="col-6">
+                                            <p class="font-size-2">{{isset($portfolio->category) ? $portfolio->category:"something wrong"}}</p>
+                                        </div>
+                                        <div class="col-6 d-flex justify-content-end">
+                                            <p>
+                                                <span class="icon-color"><i class="bi bi-suit-heart"></i></span>
+                                            </p>
+                                        </div>
                                     </div>
-                                    <div class="col-6 d-flex justify-content-end">
-                                        <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span>
-                                        </p>
+                                    <div class="decripition">
+                                        <h4 style="color: var(--red)">
+                                            {{isset($portfolio->title) ? $portfolio->title:"something wrong"}}
+
+                                        </h4>
+                                        <p> {{isset($portfolio->description) ? $portfolio->description:'something wrong'}}</p>
+                                        <a href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" target="_blank" class="icon-arrow pt-4" style="opacity: 0"><iconify-icon
+                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></a>
                                     </div>
                                 </div>
-                                <div class="decripition">
-                                    <h4 style="color: var(--red)">
-                                        {{isset($portfolio->title) ? $portfolio->title:"something wrong"}}
-
-                                    </h4>
-                                    <p> {{isset($portfolio->description) ? $portfolio->description:'something wrong'}}</p>
-                                    <a href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" target="_blank" class="icon-arrow pt-4" style="opacity: 0"><iconify-icon
-                                            icon="ep:top-right" style="color: var(--red)"></iconify-icon></a>
-                                </div>
                             </div>
-                        </div>
-                    </a>
+                        </a>
 
-                </div>
-                    @endforeach
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>
@@ -2339,10 +2339,12 @@
                         <div class="button-social-links">
                             <div class="row">
                                 <div class="col-7 d-flex justify-content-between d ">
-                                    <a class="btn social-links" style="margin-left: 0% !important" href="https://www.upwork.com/freelancers/nomannafees" target="_blank"><img src="{{asset('frontend/assets/img/u.png')}}" alt=""/></a>
-                                    <a class="btn social-links" style="margin-left: 0% !important" href="https://www.fiverr.com/noman_logic" target="_blank"><img src="{{asset('frontend/assets/img/f.png')}}" alt=""/></a>
                                     <a class="btn social-links" href="https://github.com/nomannafees" target="_blank"><i class="bi bi-github"></i></a>
                                     <a class="btn social-links" href="https://pk.linkedin.com/in/noman-nafees-a3950b216" target="_blank"><i class="bi bi-linkedin"></i></a>
+                                    <a class="btn social-links" style="margin-left: 0% !important" href="https://www.upwork.com/freelancers/nomannafees" target="_blank"><img src="{{asset('frontend/assets/img/u.png')}}" alt=""/></a>
+                                    <a class="btn social-links" style="margin-left: 0% !important" href="https://www.fiverr.com/noman_logic" target="_blank"><img src="{{asset('frontend/assets/img/f.png')}}" alt=""/></a>
+
+
                                 </div>
                             </div>
                         </div>
@@ -2422,41 +2424,41 @@
 
 @foreach($portfolios as $key => $portfolio)
 
-<div class="modal fade" id="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-fullscreen">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-               <div class="container">
-                   <div class="row">
-                       <div class="col-12 col-sm-12 col-md-6 col-lg-6">
-                           @if(isset($portfolio->image)?$portfolio->image:false)
-                               <img
-                                   src="{{asset('upload/portfolio/'.$portfolio->image)}}"
-                                   alt="" class="img-fluid rounded-3 shadow"
-                               />
-                           @else
-                               <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt="" class="img-fluid rounded-3 shadow"/>
-                           @endif
+    <div class="modal fade" id="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel"></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                                @if(isset($portfolio->image)?$portfolio->image:false)
+                                    <img
+                                        src="{{asset('upload/portfolio/'.$portfolio->image)}}"
+                                        alt="" class="img-fluid rounded-3 shadow"
+                                    />
+                                @else
+                                    <img src="{{asset('frontend/assets/img/portfolio-01.jpg')}}" alt="" class="img-fluid rounded-3 shadow"/>
+                                @endif
 
 
-                       </div>
-                       <div class="col-12 col-sm-12 col-md-6 col-lg-6">
-                           <small>{{isset($portfolio->category) ? $portfolio->category:'something wrong'}}</small>
-                          <h1>
-                              {{isset($portfolio->modal_title) ? $portfolio->modal_title:'something wrong'}}
-                          </h1>
-                           <p> {{isset($portfolio->description) ? $portfolio->description:'something wrong'}}</p>
-                       </div>
-                   </div>
-               </div>
+                            </div>
+                            <div class="col-12 col-sm-12 col-md-6 col-lg-6">
+                                <small>{{isset($portfolio->category) ? $portfolio->category:'something wrong'}}</small>
+                                <h1>
+                                    {{isset($portfolio->modal_title) ? $portfolio->modal_title:'something wrong'}}
+                                </h1>
+                                <p> {{isset($portfolio->description) ? $portfolio->description:'something wrong'}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
 @endforeach
 @include('frontend.layouts.script')
 </body>
