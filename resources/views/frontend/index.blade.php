@@ -58,7 +58,7 @@
          style="border-color: var(--border-bottom) !important">
     <div class="container">
         <div class="row mt-4">
-            <div class="col-12 col-md-7 col-lg-7 col-xxl-7 col-sm-12 order-2 order-lg-1">
+            <div class="col-12 col-md-8 col-lg-8 col-xxl-8 col-sm-12 order-2 order-lg-1">
                 <div class="hero-Cv">
                     <p class="text-uppercase">{{isset($hero->hi) ? $hero->hi:"something wrong"}}</p>
                     <h1>
@@ -93,7 +93,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 order-1 order-lg-2">
+            <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 order-1 order-lg-2">
                 <div class="hero-img-main d-flex justify-content-center">
                     @if(isset($hero->image)?$hero->image:false)
                         <img

@@ -55,7 +55,7 @@ html {
 
 .hero-img {
     /* height: 500px; */
-    width: 80% !important;
+    width: 100% !important;
 }
 
 .hero_icons {
@@ -694,6 +694,7 @@ content-testimonial article {
 
 .detail {
     color: var(--text);
+    text-decoration:none;
 }
 
 .detail:hover {
