@@ -16,7 +16,7 @@
              @enderror
          </div>
          <div class="form-group col-md-12">
-             <label>Modal id</label>
+             <label>URL</label>
              <input class="form-control modal_id" name="modal_id" id="category-input" placeholder="modal_id"
                     @isset($edit_data) value="{{ $edit_data->modal_id }}" @endisset required="">
              @error('modal_id')

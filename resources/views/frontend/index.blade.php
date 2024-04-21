@@ -192,7 +192,7 @@
 
                                     </h4>
                                     <p> {{isset($portfolio->description) ? $portfolio->description:'something wrong'}}</p>
-                                    <a href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" class="icon-arrow pt-4" style="opacity: 0"><iconify-icon
+                                    <a href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" target="_blank" class="icon-arrow pt-4" style="opacity: 0"><iconify-icon
                                             icon="ep:top-right" style="color: var(--red)"></iconify-icon></a>
                                 </div>
                             </div>
