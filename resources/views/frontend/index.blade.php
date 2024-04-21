@@ -75,10 +75,11 @@
                         <h6 class="mb-4 ms-1" style="color: var(--text)">
                             FIND WITH ME
                         </h6>
-                        <a class="btn social-links" style="margin-left: 0% !important" href="https://www.upwork.com/freelancers/nomannafees" target="_blank"><img src="{{asset('frontend/assets/img/u.png')}}" alt=""/></a>
-                        <a class="btn social-links" style="margin-left: 0% !important" href="https://www.fiverr.com/noman_logic" target="_blank"><img src="{{asset('frontend/assets/img/f.png')}}" alt=""/></a>
                         <a class="btn social-links" href="https://github.com/nomannafees" target="_blank"><i class="bi bi-github"></i></a>
                         <a class="btn social-links" href="https://pk.linkedin.com/in/noman-nafees-a3950b216" target="_blank"><i class="bi bi-linkedin"></i></a>
+                        <a class="btn social-links" style="margin-left: 0% !important" href="https://www.upwork.com/freelancers/nomannafees" target="_blank"><img src="{{asset('frontend/assets/img/u.png')}}" alt=""/></a>
+                        <a class="btn social-links" style="margin-left: 0% !important" href="https://www.fiverr.com/noman_logic" target="_blank"><img src="{{asset('frontend/assets/img/f.png')}}" alt=""/></a>
+
                     </div>
                     <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 d-none">
                         <h6 class="mb-4 ms-1" style="color: var(--text)">
