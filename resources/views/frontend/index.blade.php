@@ -182,7 +182,7 @@
                                     </div>
                                     <div class="col-6 d-flex justify-content-end">
                                         <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 600
+                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 
                                         </p>
                                     </div>
                                 </div>
@@ -272,7 +272,7 @@
                                         </div>
                                         <div class="col-2 d-flex justify-content-center align-items-center">
                                             <div class="heading-resume-child-1">
-                                                <p class="button-resume">4.30/5</p>
+                                                <p class="button-resume">3.7/4</p>
                                             </div>
                                         </div>
                                     </div>
