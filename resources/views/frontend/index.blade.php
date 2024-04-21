@@ -2339,15 +2339,10 @@
                         <div class="button-social-links">
                             <div class="row">
                                 <div class="col-7 d-flex justify-content-between d ">
-                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href="">
-                                        <iconify-icon icon="lucide:facebook"></iconify-icon>
-                                    </a>
-                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href="">
-                                        <iconify-icon icon="lucide:linkedin"></iconify-icon>
-                                    </a>
-                                    <a class="btn py-3 px-4" style="box-shadow: var(--shadow-1); color: white" href="">
-                                        <iconify-icon icon="mdi:instagram"></iconify-icon>
-                                    </a>
+                                    <a class="btn social-links" style="margin-left: 0% !important" href="https://www.upwork.com/freelancers/nomannafees" target="_blank"><img src="{{asset('frontend/assets/img/u.png')}}" alt=""/></a>
+                                    <a class="btn social-links" style="margin-left: 0% !important" href="https://www.fiverr.com/noman_logic" target="_blank"><img src="{{asset('frontend/assets/img/f.png')}}" alt=""/></a>
+                                    <a class="btn social-links" href="https://github.com/nomannafees" target="_blank"><i class="bi bi-github"></i></a>
+                                    <a class="btn social-links" href="https://pk.linkedin.com/in/noman-nafees-a3950b216" target="_blank"><i class="bi bi-linkedin"></i></a>
                                 </div>
                             </div>
                         </div>
