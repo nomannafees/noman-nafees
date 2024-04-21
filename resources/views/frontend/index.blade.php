@@ -2322,7 +2322,7 @@
                     <div class="contact-descripition pt-3">
                         <h1>{{isset($infos->name) ? $infos->name:'MY Self'}}</h1>
                         <p>{{isset($infos->status) ? $infos->status:'MY Self'}}</p>
-                        <p>{{isset($infos->description) ? $infos->description:'MY Self'}}</p>
+{{--                        <p>{{isset($infos->description) ? $infos->description:'MY Self'}}</p>--}}
                     </div>
                     <div class="contact-detail">
                         <p><span style="color: var(--text-dark)!important;">Phone:</span> <a class="detail"
