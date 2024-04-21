@@ -2332,7 +2332,7 @@
                                                                                              href="">{{isset($infos->email) ? $infos->email:'MY Self'}}</a>
                         </p>
                         <p><span style="color: var(--text-dark)!important;">Address:</span> <a class="detail"
-                                                                                               href="">{{isset($infos->address) ? $infos->address:'MY Self'}}</a>
+                                                                                               href="">Lodhran, Punjab, Pakistan</a>
                         </p>
                     </div>
                     <div class="social-media-buttton">
