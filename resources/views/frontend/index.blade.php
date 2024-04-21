@@ -182,7 +182,7 @@
                                     </div>
                                     <div class="col-6 d-flex justify-content-end">
                                         <p>
-                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span> 
+                                            <span class="icon-color"><i class="bi bi-suit-heart"></i></span>
                                         </p>
                                     </div>
                                 </div>

@@ -65,7 +65,7 @@ class FrontendController extends Controller
         if ($request->get('name')) {
             $about->where('name', 'LIKE', "%" . $request->name . "%");
         }
-        $edus = $about->orderBy('id', 'desc')->paginate(20);
+        $edus = $about->orderBy('id', 'asc')->paginate(20);
         $skill = Skill::where('id', '!=', null);
         if ($request->get('name')) {
             $skill->where('name', 'LIKE', "%" . $request->name . "%");
