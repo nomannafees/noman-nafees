@@ -37,13 +37,13 @@
                     <li class="nav-item">
                         <a class="nav-link" href="#resume"> RESUME</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item d-none">
                         <a class="nav-link" href="#client">CLIENTS</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item d-none">
                         <a class="nav-link" href="#pricing">PRICING</a>
                     </li>
-                    <li class="nav-item">
+                    <li class="nav-item d-none">
                         <a class="nav-link" href="#testimonial">TESTIMONIAL</a>
                     </li>
                     <li class="nav-item">
@@ -77,10 +77,10 @@
                         </h6>
                         <a class="btn social-links" style="margin-left: 0% !important" href=""><i
                                 class="bi bi-facebook"></i></a>
-                        <a class="btn social-links" href=""><i class="bi bi-instagram"></i></a>
+                        <a class="btn social-links" href=""><i class="bi bi-github"></i></a>
                         <a class="btn social-links" href=""><i class="bi bi-linkedin"></i></a>
                     </div>
-                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 ">
+                    <div class="col-12 col-md-6 col-lg-6 col-xxl-6 col-sm-12 d-none">
                         <h6 class="mb-4 ms-1" style="color: var(--text)">
                             BEST SKILL ON
                         </h6>
@@ -658,7 +658,7 @@
         </div>
     </div>
 </section>
-<section class="testimonial pb-5" id="testimonial">
+<section class="testimonial pb-5 d-none" id="testimonial">
     <div class="container">
         <div class="testmonial-heading test-center pt-5 text-center">
             <p class="mb-0 font-size-1" style="color: var(--highlight)">
@@ -739,7 +739,7 @@
         </div>
     </div>
 </section>
-<section class="client pt-4" id="client">
+<section class="client pt-4 d-none" id="client">
     <div class="container">
         <div class="client-heading">
             <p class="font-size-1">POPULAR CLIENTS</p>
@@ -2007,8 +2007,8 @@
         </div>
     </div>
 </section>
-<section id="pricing" class="client pt-4 pb-5" id="">
-    <div class="container">
+<section id="pricing d-none" class="client pt-4 pb-5" id="">
+    <div class="container d-none">
         <div class="row pt-4">
             <div class="col-12 col-md-5 col-lg-5 col-xxl-5 col-sm-12 text-center">
                 <div class="client-heading sticky-top" style="top: 10px !important;">
