@@ -95,7 +95,7 @@ html {
     position: absolute;
     background-color: var(--background-color-1);
     /* right: 0; */
-    height: 400px;
+    height: 230px;
     width: 100%;
     bottom: 0%;
     z-index: -10;
