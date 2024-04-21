@@ -612,7 +612,7 @@ content-testimonial article {
 .form-control:focus {
     color: var(--bs-body-color);
     background-color: #212428;
-    border: 2px solid var(--highlight) !important;
+    border: 2px solid #ffd24a78 !important;
     outline: 0;
     box-shadow: none;
 }
