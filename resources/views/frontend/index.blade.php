@@ -2081,7 +2081,7 @@
                                 <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="order-button d-flex align-items-center justify-content-center">
-                                <a class="btn w-100 " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
+                                <a class="btn w-100 " href=""> SEND <span><i class="bi bi-arrow-right"></i></span></a>
                             </div>
                             <div class="delivery d-flex justify-content-center align-items-center pt-3">
                                 <p style="padding-right: 10px"><span style="padding-right: 2px"><i
@@ -2132,7 +2132,7 @@
                                 <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="order-button d-flex align-items-center justify-content-center">
-                                <a class="btn w-100 " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
+                                <a class="btn w-100 " href=""> SEND <span><i class="bi bi-arrow-right"></i></span></a>
                             </div>
                             <div class="delivery d-flex justify-content-center align-items-center pt-3">
                                 <p style="padding-right: 10px"><span style="padding-right: 2px"><i
@@ -2183,7 +2183,7 @@
                                 <p><span><i class="bi bi-check2"></i></span> 2 Plugins/Extensions</p>
                             </div>
                             <div class="order-button d-flex align-items-center justify-content-center">
-                                <a class="btn w-100 " href=""> Order Now <span><i class="bi bi-arrow-right"></i></span></a>
+                                <a class="btn w-100 " href=""> SEND <span><i class="bi bi-arrow-right"></i></span></a>
                             </div>
                             <div class="delivery d-flex justify-content-center align-items-center pt-3">
                                 <p style="padding-right: 10px"><span style="padding-right: 2px"><i
@@ -2392,7 +2392,7 @@
                                 @enderror
                             </div>
                             <div class="send-button d-flex align-items-center justify-content-center">
-                                <a class="btn w-100 form-control " href=""> Order Now <span><i
+                                <a class="btn w-100 form-control " href=""> SEND <span><i
                                             class="bi bi-arrow-right"></i></span></a>
                             </div>
                         </form>
