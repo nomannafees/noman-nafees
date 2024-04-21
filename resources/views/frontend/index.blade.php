@@ -162,7 +162,7 @@
                 @foreach($portfolios as $key => $portfolio)
 
                 <div class="col-12 col-md-4 col-lg-4 col-xxl-4 col-sm-12 mt-4">
-                    <a class="inner-main"  data-bs-toggle="modal" data-bs-target="#{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}">
+                    <a class="inner-main" href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" target="_blank">
                         <div class="portfolio-inner h-100">
                             <div class="portfolio-img d-flex justify-content-center">
                                 @if(isset($portfolio->image)?$portfolio->image:false)
@@ -190,8 +190,8 @@
                                     <h4 style="color: var(--red)">
                                         {{isset($portfolio->title) ? $portfolio->title:"something wrong"}}
                                         <br>
-                                        <span class="icon-arrow pt-2" style="opacity: 0"><iconify-icon
-                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></span>
+                                        <a href="{{isset($portfolio->modal_id) ? $portfolio->modal_id:'something wrong'}}" class="icon-arrow pt-4" style="opacity: 0"><iconify-icon
+                                                icon="ep:top-right" style="color: var(--red)"></iconify-icon></a>
                                     </h4>
                                 </div>
                             </div>
