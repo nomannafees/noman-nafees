@@ -85,7 +85,7 @@ class FrontendController extends Controller
         if ($request->get('name')) {
             $skill->where('name', 'LIKE', "%" . $request->name . "%");
         }
-        $portfolios = $skill->get();
+        $portfolios = $skill->orderBy('id', 'desc')->get();
         return view('frontend.index', compact('logo', 'infos', 'exps', 'edus', 'skills', 'hero', 'features', 'devskills', 'testimonial', 'static', 'standard', 'premium','portfolios'));
     }
 }
